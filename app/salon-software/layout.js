@@ -1,4 +1,5 @@
 import AdsPageTracking from './AdsPageTracking';
+import AdsLeadModal from './AdsLeadModal';
 
 export const metadata = {
   title: 'Salon Management Software for Indian Salons | Swalook',
@@ -22,6 +23,7 @@ export default function AdsLayout({ children }) {
     <>
       <AdsPageTracking />
       {children}
+      <AdsLeadModal />
     </>
   );
 }

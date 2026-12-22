@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 
 const RECIPIENT = 'info@swalook.in';
+/** The landing-page popup only needs a mobile number; the other forms also need name + salon. */
+const POPUP_FORM_ID = 'popup';
 const MIN_SUBMIT_MS = 1200;
 const RATE_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
 const RATE_MAX_PER_IP = 8;
@@ -80,8 +82,16 @@ export async function POST(request) {
     const landingPage = clean(body.landingPage, 300) || '/salon-software';
     const formId = clean(body.formId, 40) || 'ads';
 
-    if (!name || !salonName || !mobile) {
-      return NextResponse.json({ error: 'Please complete all required fields.' }, { status: 400 });
+    const mobileOnly = formId === POPUP_FORM_ID;
+    if (!mobile || (!mobileOnly && (!name || !salonName))) {
+      return NextResponse.json(
+        {
+          error: mobileOnly
+            ? 'Please enter your mobile number.'
+            : 'Please complete all required fields.',
+        },
+        { status: 400 },
+      );
     }
 
     if (/^\d+$/.test(name) || /^\d+$/.test(salonName)) {
@@ -122,8 +132,8 @@ export async function POST(request) {
     }
 
     const fields = [
-      ['Name', name],
-      ['Salon name', salonName],
+      ['Name', name || 'Not provided'],
+      ['Salon name', salonName || 'Not provided'],
       ['Phone number', mobile],
       ['Email', email || 'Not provided'],
       ['City', city || 'Not provided'],
@@ -148,6 +158,9 @@ export async function POST(request) {
 
     const dupeTag = possibleDuplicate ? ' [DUPLICATE?]' : '';
     const campaignBit = utmCampaign ? ` · ${utmCampaign}` : '';
+    // Name and salon are optional on the popup, so fall back gracefully in the subject.
+    const who = name && salonName ? `${name} (${salonName})` : name || salonName;
+    const subjectLead = who ? `New Ads lead from ${who}` : `New Ads lead (${mobile})`;
 
     const resendResponse = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -158,7 +171,7 @@ export async function POST(request) {
       body: JSON.stringify({
         from: process.env.RESEND_FROM_EMAIL,
         to: [RECIPIENT],
-        subject: `New Ads lead from ${name} (${salonName})${campaignBit}${dupeTag}`,
+        subject: `${subjectLead}${campaignBit}${dupeTag}`,
         text,
         html: `<h2>New Ads lead</h2>${html}`,
       }),
