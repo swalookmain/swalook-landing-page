@@ -19,3 +19,10 @@ reason = "Same unfixed braces advisory (alternate GHSA id)"
 [[IgnoredVulns]]
 id = "GHSA-g3hv-75wg-m249"
 reason = "No compatible patched minimatch for eslint 3.x; v11 override breaks lint"
+
+# Same minimatch <11.0.1 range and same constraint as above. The bug is in
+# minimatch.escape(); minimatch is only pulled in by eslint/typescript-estree
+# dev tooling here and this codebase never calls escape().
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+reason = "Dev-tooling only (eslint); escape() unused; v11 override breaks lint"
