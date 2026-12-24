@@ -1,0 +1,10 @@
+.actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
+.near { margin-top: 36px; }
+.near h2 { font-size: 24px; margin-bottom: 16px; }
+.near ul { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; }
+.near a { display: flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 14px; background: #fff; font-weight: 700; box-shadow: 0 4px 0 #8fcfdd; transition: transform 0.12s, box-shadow 0.12s; }
+.near a:hover { background: var(--mist); }
+.near a:active { transform: translateY(4px); box-shadow: none; }
+.help { margin-top: 24px; }
+.help a { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 600px) { .actions > * { width: 100%; } }

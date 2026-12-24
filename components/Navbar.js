@@ -1,241 +1,125 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { FiChevronDown } from 'react-icons/fi';
+import { FiSearch } from 'react-icons/fi';
 import BrandLogo from './BrandLogo';
+import DesktopMenu from './nav/DesktopMenu';
+import MobileMenu from './nav/MobileMenu';
+import { openSearch } from './search/SiteSearch';
 import { gtagEvent } from '@/lib/analytics';
+import { LOGIN_URL } from '@/lib/site-nav';
+import { throttle } from '@/lib/timing';
 import styles from './Navbar.module.css';
 
-// Swalook CRM web app (swalook-frontend-new) — its root redirects to /auth/login.
-const LOGIN_URL = 'https://v2.swalookcrm.in/';
+/* In an article the bar makes room while reading down and returns on the way up.
+   The article's own reading bar takes its place (html[data-reading], see ReadingBar). */
+function useAway(pathname) {
+  const [away, setAway] = useState(false);
+  useEffect(() => {
+    if (!pathname.startsWith('/blog/')) return undefined;
+    let last = window.scrollY;
+    const follow = throttle(() => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 6) return;
+      setAway(y > last && y > 420);
+      last = y;
+    });
+    window.addEventListener('scroll', follow, { passive: true });
+    return () => {
+      follow.cancel();
+      window.removeEventListener('scroll', follow);
+      setAway(false);
+    };
+  }, [pathname]);
+  useEffect(() => {
+    document.documentElement.toggleAttribute('data-reading', away);
+    return () => document.documentElement.removeAttribute('data-reading');
+  }, [away]);
+  return away;
+}
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [forceCloseKey, setForceCloseKey] = useState(null);
-  const pathname = usePathname();
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  useEffect(() => {
+  const toggle = useRef(null);
+  const pathname = usePathname() || '/';
+  const away = useAway(pathname);
+  // The menu shows the new page as current the moment it is chosen, before that page has loaded.
+  const [going, setGoing] = useState(null); // { from, to }
+  const current = going?.from === pathname ? going.to : pathname;
+  const go = (href) => {
+    setGoing({ from: pathname, to: href });
     setMobileOpen(false);
-    if (typeof document !== 'undefined') {
-      document.activeElement?.blur();
-      const details = document.querySelectorAll('details');
-      details.forEach(d => d.removeAttribute('open'));
-    }
-  }, [pathname]);
+  };
+  const close = useCallback(() => setMobileOpen(false), []);
+  useEffect(() => { setMobileOpen(false); }, [pathname]);
 
-  useEffect(() => {
-    document.body.style.overflow = mobileOpen ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
-  }, [mobileOpen]);
-
-  const navItems = [
-    {
-      label: 'Customer Management',
-      href: '/salon-crm-features',
-      dropdown: [
-        { label: 'Salon CRM', href: '/salon-crm-features' },
-        { label: 'Customer Retention', href: '/customer-retention' },
-        { label: 'Membership', href: '/salon-membership-software' },
-        { label: 'Loyalty', href: '/salon-loyalty-program-software' },
-        { label: 'Inquiry Management', href: '/salon-inquiry-management' },
-      ],
-    },
-    {
-      label: 'Daily Operations',
-      href: '/salon-appointment-scheduling-software',
-      dropdown: [
-        { label: 'Appointments', href: '/salon-appointment-scheduling-software' },
-        { label: 'Billing and POS', href: '/salon-invoice-software' },
-        { label: 'Inventory', href: '/salon-inventory-management-software' },
-        { label: 'Staff and Attendance', href: '/salon-staff-attendance-software' },
-        { label: 'Expenses and Purchasing', href: '/salon-expense-management-software' },
-        { label: 'Analytics', href: '/salon-analytics-software' },
-        { label: 'Multi Branch', href: '/multi-branch-salon-software' },
-      ],
-    },
-    {
-      label: 'Growth and Engagement',
-      href: '/customer-acquisition',
-      dropdown: [
-        { label: 'Customer Acquisition', href: '/customer-acquisition' },
-        { label: 'WhatsApp Marketing', href: '/whatsapp-marketing' },
-        { label: 'Salon Marketing', href: '/salon-marketing' },
-      ],
-    },
-    {
-      label: 'Product Access',
-      href: '/mobile-app',
-      dropdown: [
-        { label: 'Mobile App', href: '/mobile-app' },
-        { label: 'Login', href: LOGIN_URL, isExternal: true },
-        { label: 'Book a Demo', href: '/contact' },
-      ],
-    },
-    {
-      label: 'Blogs/Articles',
-      href: '/blogs',
-    },
-  ];
-
+  // An article belongs to the blog.
   const isActive = (href) =>
-    pathname === href || (href !== '/' && pathname?.startsWith(`${href}/`));
+    current === href || (href !== '/' && current.startsWith(`${href}/`)) || (href === '/blogs' && current.startsWith('/blog/'));
+  // A menu is current on its own page and on every page inside it.
+  const isCurrent = (item) => (item.dropdown ? item.dropdown.some((page) => isActive(page.href)) : isActive(item.href));
+
+  const countDemo = (section) => () =>
+    gtagEvent('book_demo_click', { page_path: pathname, section, link_destination: '/book-demo' });
 
   return (
     <>
-      <nav className={`${styles.navbar} ${scrolled ? styles.scrolled : ''}`}>
-        <div className={styles.navContainer}>
+      <header className={`${styles.header} ${away && !mobileOpen ? styles.away : ''}`}>
+        <div className={styles.bar}>
           <BrandLogo />
 
-          {/* Desktop Nav */}
-          <div className={styles.navLinks}>
-            {navItems.map((item) => (
-              <div 
-                key={item.label} 
-                className={`${styles.navItem} ${forceCloseKey === item.label ? styles.forceClose : ''}`}
-                onMouseLeave={() => setForceCloseKey(null)}
-                onMouseEnter={() => setForceCloseKey(null)}
-              >
-                <Link
-                  href={item.href}
-                  className={`${styles.navLink} ${isActive(item.href) ? styles.activeLink : ''}`}
-                >
-                  {item.label}
-                  {item.dropdown && <FiChevronDown className={styles.dropdownIcon} />}
-                </Link>
-                {item.dropdown && (
-                  <div className={styles.dropdown}>
-                    {item.dropdown.map((sub) => (
-                      sub.isExternal ? (
-                        <a key={sub.label} href={sub.href} className={`${styles.dropdownLink} ${isActive(sub.href) ? styles.activeDropdownLink : ""}`} onClick={() => { document.activeElement?.blur(); setForceCloseKey(item.label); }}>
-                          {sub.label}
-                        </a>
-                      ) : (
-                        <Link key={sub.label} href={sub.href} className={`${styles.dropdownLink} ${isActive(sub.href) ? styles.activeDropdownLink : ""}`} onClick={() => { document.activeElement?.blur(); setForceCloseKey(item.label); }}>
-                          {sub.label}
-                        </Link>
-                      )
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
-            <a href={LOGIN_URL} className={styles.loginLink}>
-              Login
-            </a>
-            <Link
-              href="/contact"
-              className={styles.ctaButton}
-              onClick={() =>
-                gtagEvent('book_demo_click', {
-                  page_path: pathname,
-                  section: 'nav',
-                  link_destination: '/contact',
-                })
-              }
-            >
+          <div className={styles.wide}>
+            <DesktopMenu isActive={isActive} isCurrent={isCurrent} onGo={go} />
+          </div>
+          <div className={`${styles.tools} ${styles.wide}`}>
+            <button type="button" data-search="" className={styles.search} onClick={() => openSearch()} aria-label="Search" aria-keyshortcuts="Control+K" title="Search (Ctrl K)">
+              <FiSearch aria-hidden="true" />
+            </button>
+            <a href={LOGIN_URL} className={styles.login}>Login</a>
+            <Link href="/book-demo" onNavigate={() => go('/book-demo')} data-magnet="" className={styles.demo} onClick={countDemo('nav')}>
               Book a Demo
             </Link>
           </div>
 
-          {/* Mobile: Book a Demo stays visible next to the menu toggle */}
-          <div className={styles.mobileBar}>
-            <Link
-              href="/contact"
-              className={styles.mobileBarCta}
-              onClick={() =>
-                gtagEvent('book_demo_click', {
-                  page_path: pathname,
-                  section: 'nav_mobile_bar',
-                  link_destination: '/contact',
-                })
-              }
-            >
+          {/* Phones and tablets: Book a Demo stays visible next to the menu button */}
+          <div className={`${styles.tools} ${styles.small}`}>
+            <Link href="/book-demo" onNavigate={() => go('/book-demo')} data-magnet="" className={styles.demo} onClick={countDemo('nav_mobile_bar')}>
               Book a Demo
             </Link>
+            <button type="button" data-search="" className={styles.search} onClick={() => { close(); openSearch(); }} aria-label="Search">
+              <FiSearch aria-hidden="true" />
+            </button>
             <button
+              ref={toggle}
               type="button"
-              className={`${styles.menuToggle} ${mobileOpen ? styles.menuOpen : ''}`}
+              className={styles.toggle}
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation-menu"
             >
-              <span className={styles.menuBar} />
-              <span className={styles.menuBar} />
-              <span className={styles.menuBar} />
+              <svg viewBox="0 0 26 20" aria-hidden="true">
+                <path d="M2 4q5.500-4 11 0t11 0" />
+                <path d="M2 16q5.500-4 11 0t11 0" />
+                <path d="M5 2 21 18" />
+                <path d="M21 2 5 18" />
+              </svg>
             </button>
           </div>
         </div>
-      </nav>
+      </header>
 
-      {/* Mobile Overlay */}
-      <div
-        className={`${styles.mobileOverlay} ${mobileOpen ? styles.mobileOverlayActive : ''}`}
-        onClick={() => setMobileOpen(false)}
-        aria-hidden="true"
+      <MobileMenu
+        open={mobileOpen}
+        onClose={close}
+        isActive={isActive}
+        isCurrent={isCurrent}
+        onGo={go}
+        onDemo={countDemo('nav_mobile_menu')}
+        toggle={toggle}
       />
-
-      {/* Mobile Menu */}
-      <div
-        id="mobile-navigation-menu"
-        className={`${styles.mobileMenu} ${mobileOpen ? styles.mobileMenuOpen : ''}`}
-        aria-hidden={!mobileOpen}
-      >
-        {navItems.map((item) => (
-          <div key={item.label} className={styles.mobileNavItem}>
-            {item.dropdown ? (
-              <details className={styles.mobileDetails}>
-                <summary className={styles.mobileNavLink}>
-                  {item.label}
-                  <FiChevronDown className={styles.dropdownIcon} style={{ marginLeft: 'auto' }} />
-                </summary>
-                <div className={styles.mobileDropdown}>
-                  {item.dropdown.map((sub) => (
-                    sub.isExternal ? (
-                      <a key={sub.label} href={sub.href} className={`${styles.mobileDropdownLink} ${isActive(sub.href) ? styles.activeDropdownLink : ""}`} onClick={() => { document.activeElement?.blur(); const d = document.querySelectorAll('details'); d.forEach(el => el.removeAttribute('open')); }}>
-                        {sub.label}
-                      </a>
-                    ) : (
-                      <Link key={sub.label} href={sub.href} className={`${styles.mobileDropdownLink} ${isActive(sub.href) ? styles.activeDropdownLink : ""}`} onClick={() => { document.activeElement?.blur(); const d = document.querySelectorAll('details'); d.forEach(el => el.removeAttribute('open')); }}>
-                        {sub.label}
-                      </Link>
-                    )
-                  ))}
-                </div>
-              </details>
-            ) : (
-              <Link href={item.href} className={styles.mobileNavLink}>
-                {item.label}
-              </Link>
-            )}
-          </div>
-        ))}
-        <a href={LOGIN_URL} className={styles.mobileNavLink}>
-          Login
-        </a>
-        <Link
-          href="/contact"
-          className={styles.mobileCta}
-          onClick={() =>
-            gtagEvent('book_demo_click', {
-              page_path: pathname,
-              section: 'nav_mobile_menu',
-              link_destination: '/contact',
-            })
-          }
-        >
-          Book a Demo
-        </Link>
-      </div>
     </>
   );
 }

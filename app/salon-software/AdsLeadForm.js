@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useCallback, useEffect, useRef } from 'react';
-import { FiPhone, FiCheck, FiRefreshCw } from 'react-icons/fi';
+import { startTransition, useCallback, useEffect, useOptimistic, useRef, useState } from 'react';
+import { FiPhone, FiCheck } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa6';
 import { validateField, submitForm } from '@/lib/formHelpers';
 import {
@@ -37,13 +37,15 @@ const initialForm = {
 export default function AdsLeadForm({
   formId = 'hero',
   heading = 'Let’s Talk About Your Salon',
-  compact = false,
 }) {
   const [form, setForm] = useState(initialForm);
   const [attribution, setAttribution] = useState({});
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
-  const [status, setStatus] = useState('idle');
+  const [status, setStatus] = useState('idle'); // idle | success | error
+  // The thank-you card shows at once ('sending') while the request goes out. If it fails, React puts
+  // the form back with everything the visitor typed.
+  const [view, showNow] = useOptimistic(status);
   const [submitError, setSubmitError] = useState('');
   const formLoadedAtRef = useRef(Date.now());
   const nameRef = useRef(null);
@@ -83,7 +85,7 @@ export default function AdsLeadForm({
     }
   }, []);
 
-  const handleSubmit = useCallback(async (e) => {
+  const handleSubmit = useCallback((e) => {
     e.preventDefault();
 
     const newErrors = {};
@@ -118,9 +120,6 @@ export default function AdsLeadForm({
       return;
     }
 
-    setStatus('submitting');
-    setSubmitError('');
-
     const payload = {
       ...form,
       ...attribution,
@@ -129,41 +128,46 @@ export default function AdsLeadForm({
       formId,
     };
 
-    try {
-      await submitForm('/api/ads-lead', payload, { timeoutMs: 15000 });
+    startTransition(async () => {
+      showNow('sending');
+      try {
+        await submitForm('/api/ads-lead', payload, { timeoutMs: 15000 });
 
-      gtagEvent('generate_lead', {
-        page_path: '/salon-software',
-        form_name: 'ads_inquiry',
-        method: 'ads_form',
-        form_id: formId,
-      });
+        gtagEvent('generate_lead', {
+          page_path: '/salon-software',
+          form_name: 'ads_inquiry',
+          method: 'ads_form',
+          form_id: formId,
+        });
 
-      const phoneNumber = toIndiaE164(form.mobile);
-      const email = form.email.trim() || undefined;
-      gtagSetUserData({ phoneNumber, email });
-      gtagAdsConversion(AW_CONVERSIONS.demoForm, {
-        transaction_id: `${formId}-${phoneNumber || form.mobile}`,
-      });
-      gtagEvent('ads_form_submit', {
-        page_path: '/salon-software',
-        form_name: 'ads_inquiry',
-        form_id: formId,
-      });
+        const phoneNumber = toIndiaE164(form.mobile);
+        const email = form.email.trim() || undefined;
+        gtagSetUserData({ phoneNumber, email });
+        gtagAdsConversion(AW_CONVERSIONS.demoForm, {
+          transaction_id: `${formId}-${phoneNumber || form.mobile}`,
+        });
+        gtagEvent('ads_form_submit', {
+          page_path: '/salon-software',
+          form_name: 'ads_inquiry',
+          form_id: formId,
+        });
 
-      setStatus('success');
-    } catch (err) {
-      const message = err.message || 'Something went wrong. Please try again.';
-      setSubmitError(message);
-      setStatus('error');
-      gtagEvent('ads_form_error', {
-        page_path: '/salon-software',
-        form_name: 'ads_inquiry',
-        form_id: formId,
-        error_message: message.slice(0, 120),
-      });
-    }
-  }, [form, attribution, focusFirstInvalid, formId]);
+        startTransition(() => setStatus('success'));
+      } catch (err) {
+        const message = err.message || 'Something went wrong. Please try again.';
+        startTransition(() => {
+          setSubmitError(message);
+          setStatus('error');
+        });
+        gtagEvent('ads_form_error', {
+          page_path: '/salon-software',
+          form_name: 'ads_inquiry',
+          form_id: formId,
+          error_message: message.slice(0, 120),
+        });
+      }
+    });
+  }, [form, attribution, focusFirstInvalid, formId, showNow]);
 
   const fieldClass = (field) => (errors[field] && touched[field] ? styles.fieldError : '');
   const fieldError = (field) =>
@@ -174,20 +178,21 @@ export default function AdsLeadForm({
     ) : null;
 
   const waHref = buildWhatsAppHref(
-    status === 'error' || status === 'success'
+    view !== 'idle'
       ? { name: form.name.trim(), salonName: form.salonName.trim(), mobile: form.mobile.trim() }
       : {},
   );
 
-  if (status === 'success') {
+  if (view === 'sending' || view === 'success') {
+    const sending = view === 'sending';
     return (
       <div className={`${styles.formCard} ${styles.successCard}`} role="status" aria-live="polite">
-        <div className={styles.successIcon}>
+        <div className={`${styles.successIcon} ${sending ? styles.sending : ''}`}>
           <FiCheck />
         </div>
         <h2>Thank you, {form.name.trim().split(/\s+/)[0]}!</h2>
         <p>
-          We have your request for <strong>{form.salonName.trim()}</strong>. Our team will call
+          {sending ? 'Sending your' : 'We have your'} request for <strong>{form.salonName.trim()}</strong>. Our team will call
           you on <strong>{form.mobile.trim()}</strong> shortly.
         </p>
         <p className={styles.note}>Prefer to talk now?</p>
@@ -210,14 +215,13 @@ export default function AdsLeadForm({
   }
 
   return (
-        <div className={`${styles.formCard} ${compact ? styles.formCompact : ''}`}>
+    <div className={styles.formCard}>
       <h2 className={styles.formHeading}>{heading}</h2>
       <p className={styles.formIntro}>
         Tell us about your salon. We’ll call you to set a free demo.
       </p>
 
       <form
-        className={styles.form}
         onSubmit={handleSubmit}
         noValidate
         aria-label="Ads demo form"
@@ -361,7 +365,7 @@ export default function AdsLeadForm({
         </div>
 
         <div aria-live="polite">
-          {submitError ? (
+          {view === 'error' ? (
             <div className={styles.submitErrorBox}>
               <p className={styles.submitError}>{submitError}</p>
               <a
@@ -376,20 +380,7 @@ export default function AdsLeadForm({
           ) : null}
         </div>
 
-        <button
-          type="submit"
-          className={styles.submitBtn}
-          disabled={status === 'submitting'}
-        >
-          {status === 'submitting' ? (
-            <>
-              <FiRefreshCw aria-hidden="true" className={styles.spin} />
-              Submitting…
-            </>
-          ) : (
-            'Book a Free Demo'
-          )}
-        </button>
+        <button type="submit" className={styles.submitBtn}>Book a Free Demo</button>
 
         <p className={styles.note}>No spam. We only use your number to schedule the demo call.</p>
       </form>

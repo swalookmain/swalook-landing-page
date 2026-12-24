@@ -4,8 +4,8 @@ const description = 'Practical guides for salon owners on getting more customers
 export const metadata = {
   title,
   description,
-  alternates: { canonical: '/blogs' },
-  openGraph: { title, description, url: '/blogs' },
+  alternates: { canonical: '/blogs', types: { 'application/rss+xml': [{ title: 'Swalook Blog', url: '/feed.xml' }] } },
+  openGraph: { title, description, url: '/blogs', siteName: 'Swalook', type: 'website', locale: 'en_IN', images: ['/swalook-share.jpg'] },
 };
 
 export default function Layout({ children }) {

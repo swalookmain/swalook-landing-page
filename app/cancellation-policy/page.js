@@ -1,26 +1,17 @@
-'use client';
 import Link from 'next/link';
+import OnThisPage from '@/components/OnThisPage';
+import PageHero from '@/components/PageHero';
 import styles from '@/components/PolicyPage.module.css';
 
 export default function CancellationPolicy() {
   return (
     <>
-      {/* Branded Hero */}
-      <section className={styles.policyHero}>
-        <div className={styles.policyHeroContent}>
-          <div className={styles.policyHeroBreadcrumb}>
-            <Link href="/">Home</Link><span>/</span><span>Cancellation & Refund Policy</span>
-          </div>
-          <h1 className={styles.policyHeroTitle}>
-            Cancellation & <span className={styles.policyHeroAccent}>Refund Policy</span>
-          </h1>
-          <p>Last updated: June 23, 2026</p>
-        </div>
-      </section>
+      <PageHero title="Cancellation & Refund Policy" description="Last updated: June 23, 2026" crumb="Cancellation & Refund Policy" />
 
       <div className={styles.policyPage}>
         <div className={styles.policyContainer}>
-          <div className={styles.policyContent}>
+          <div className={styles.policyNav}><OnThisPage within="policy" /></div>
+          <div id="policy" className={styles.policyContent}>
 
             <p>
               This Cancellation & Refund Policy applies to all subscriptions and services provided by 

@@ -4,9 +4,9 @@ const SITE_URL = 'https://swalook.in';
 
 // When the page copy last changed. Bump it when you change a page's content so Google re-crawls it.
 // Don't set it to "today" on every build — Google stops trusting a lastmod that always changes.
-const PAGES_UPDATED = '2026-09-19';
+const PAGES_UPDATED = '2026-12-24';
 
-// Final URLs only (they return 200). Redirecting paths — /book-demo, /crm, /blog — stay out,
+// Final URLs only (they return 200). Redirecting paths (/crm, /blog) stay out,
 // otherwise Search Console reports them under "Page with redirect".
 const PAGES = [
   ['/', 1.0, 'weekly'],
@@ -15,7 +15,7 @@ const PAGES = [
   ['/whatsapp-marketing', 0.8, 'monthly'],
   ['/customer-retention', 0.8, 'monthly'],
   ['/customer-acquisition', 0.8, 'monthly'],
-  ['/salon-marketing-templates', 0.8, 'monthly'],
+  ['/salon-marketing', 0.8, 'monthly'],
   ['/salon-appointment-scheduling-software', 0.8, 'monthly'],
   ['/salon-invoice-software', 0.8, 'monthly'],
   ['/salon-analytics-software', 0.8, 'monthly'],
@@ -26,7 +26,10 @@ const PAGES = [
   ['/salon-dashboard-software', 0.7, 'monthly'],
   ['/salon-expense-management-software', 0.7, 'monthly'],
   ['/salon-loyalty-program-software', 0.7, 'monthly'],
+  ['/salon-membership-software', 0.7, 'monthly'],
   ['/mobile-app', 0.7, 'monthly'],
+  ['/book-demo', 0.8, 'monthly'],
+  ['/free-trial', 0.7, 'monthly'],
   ['/contact', 0.8, 'monthly'],
   ['/about', 0.7, 'monthly'],
   ['/faq', 0.7, 'monthly'],

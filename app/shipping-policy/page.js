@@ -1,26 +1,16 @@
-'use client';
-import Link from 'next/link';
+import OnThisPage from '@/components/OnThisPage';
+import PageHero from '@/components/PageHero';
 import styles from '@/components/PolicyPage.module.css';
 
 export default function ShippingPolicy() {
   return (
     <>
-      {/* Branded Hero */}
-      <section className={styles.policyHero}>
-        <div className={styles.policyHeroContent}>
-          <div className={styles.policyHeroBreadcrumb}>
-            <Link href="/">Home</Link><span>/</span><span>Shipping Policy</span>
-          </div>
-          <h1 className={styles.policyHeroTitle}>
-            Shipping <span className={styles.policyHeroAccent}>Policy</span>
-          </h1>
-          <p>Last updated: June 23, 2026</p>
-        </div>
-      </section>
+      <PageHero title="Shipping Policy" description="Last updated: June 23, 2026" crumb="Shipping Policy" />
 
       <div className={styles.policyPage}>
         <div className={styles.policyContainer}>
-          <div className={styles.policyContent}>
+          <div className={styles.policyNav}><OnThisPage within="policy" /></div>
+          <div id="policy" className={styles.policyContent}>
 
             <h2>1. No Physical Goods</h2>
             <p>

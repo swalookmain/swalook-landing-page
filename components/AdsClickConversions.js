@@ -11,7 +11,8 @@ export default function AdsClickConversions() {
   useEffect(() => {
     function onClick(e) {
       const el = e.target.closest('a, button');
-      if (!el) return;
+      // Passing Swalook on to a friend opens WhatsApp too, but it is not an enquiry.
+      if (!el || el.hasAttribute('data-share')) return;
       const href = el.getAttribute('href') || '';
 
       // WhatsApp clicks

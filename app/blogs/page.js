@@ -1,50 +1,30 @@
 import BlogIndex from './BlogIndex';
-import { blogCategories } from '@/components/blog/blogData';
-import { fetchCategories } from '@/lib/blog-public';
 import { getPublicPosts } from '@/lib/site-posts';
+import { mainTopic, readTimeOf, topicsOf } from '@/lib/blog-topics';
 
 export const revalidate = 300;
 
-function cardPost(post) {
-  const { contentBlocks: _contentBlocks, ...card } = post;
-  return card;
-}
-
-function publishedTime(post) {
-  const value = post.publishedAt || post.published_at || post.createdAt || '';
-  const time = new Date(value).getTime();
-  return Number.isNaN(time) ? 0 : time;
-}
-
-function mergeCategories(staticCategories, apiCategories) {
-  const seen = new Set();
-  const merged = [];
-  for (const category of [...staticCategories, ...apiCategories]) {
-    const label = category?.name || category?.label;
-    if (!label || seen.has(label)) continue;
-    seen.add(label);
-    merged.push({
-      label,
-      slug: category.slug || label.toLowerCase().replace(/\s+/g, '-'),
-    });
-  }
-  return merged;
+/* What the list needs of a post, whether it comes from the site's own articles or from the Super CRM. */
+function cardOf(post) {
+  const readTime = readTimeOf(post);
+  const publishedAt = post.publishedAt || post.published_at || post.createdAt || '';
+  return {
+    id: post.slug,
+    slug: post.slug,
+    title: post.title,
+    excerpt: post.excerpt || '',
+    category: mainTopic(post) || 'Salon Growth',
+    topics: topicsOf(post),
+    words: (post.tags || []).map((tag) => tag?.name || tag).join(' '),
+    readTime,
+    minutes: parseInt(readTime, 10) || 6,
+    publishedAt,
+    time: Date.parse(publishedAt) || 0,
+    coverImage: post.coverImage || post.ogImage || null,
+  };
 }
 
 export default async function BlogsPage() {
-  const [posts, apiCategories] = await Promise.all([
-    getPublicPosts(),
-    fetchCategories().catch(() => []),
-  ]);
-
-  const cards = posts
-    .map(cardPost)
-    .sort((left, right) => publishedTime(right) - publishedTime(left));
-
-  return (
-    <BlogIndex
-      posts={cards}
-      categories={mergeCategories(blogCategories, Array.isArray(apiCategories) ? apiCategories : [])}
-    />
-  );
+  const posts = (await getPublicPosts()).map(cardOf).sort((a, b) => b.time - a.time);
+  return <BlogIndex posts={posts} />;
 }

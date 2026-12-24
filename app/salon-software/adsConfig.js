@@ -72,6 +72,77 @@ export function mergeAttributionFromUrl() {
   return merged;
 }
 
+export const COVERS = ['Customer CRM', 'Appointments', 'Billing', 'Inventory', 'Staff', 'WhatsApp Follow-Ups'];
+
+export const SCREENS = [
+  {
+    shot: 'customers',
+    alt: 'Salon CRM software in Swalook showing customer profiles, visit history and customer status.',
+    title: 'Customer CRM',
+    text: 'See who is new, active or at risk — then follow up.',
+  },
+  {
+    shot: 'invoices',
+    alt: 'Salon billing software screen in Swalook showing bills, payments and totals.',
+    title: 'Billing',
+    text: 'Bills, services and payments in one place.',
+  },
+  {
+    shot: 'appointments',
+    alt: 'Swalook salon appointment calendar showing daily bookings and staff availability.',
+    title: 'Appointments',
+    text: 'Bookings and the day’s calendar in one view.',
+  },
+  {
+    shot: 'inventory',
+    alt: 'Swalook inventory screen showing stock levels, product list and status.',
+    title: 'Inventory',
+    text: 'In stock, low or expired — without a separate register.',
+  },
+  {
+    shot: 'attendance',
+    alt: 'Swalook staff attendance screen showing present, absent and team overview.',
+    title: 'Staff',
+    text: 'Attendance next to the rest of the day’s work.',
+  },
+];
+
+export const PRODUCT_AREAS = [
+  {
+    id: 'crm',
+    title: 'Salon CRM Software That Helps You Know Your Customers Better',
+    paragraphs: [
+      'A customer’s name and phone number are only the beginning. With salon CRM software, keep useful details such as visit history, services taken, last visit and recorded spending together in one customer profile.',
+      'Swalook helps you identify customers who are due for a visit, becoming inactive or have not visited for a while. You can review the customers who need attention and follow up through WhatsApp, instead of manually searching through old lists.',
+    ],
+    cta: 'See How Swalook Helps Bring Customers Back',
+    shot: 'customers',
+    alt: 'Salon CRM software in Swalook showing customer profiles, visit history and customer status.',
+  },
+  {
+    id: 'billing',
+    title: 'Salon Billing Software That Keeps Service and Payment Records Together',
+    paragraphs: [
+      'Make customer billing part of an organised daily workflow. This salon billing software keeps bills, services and payment details easier to find instead of searching through separate records.',
+      'Your billing information can also help you understand which services customers choose and how their spending changes over time. Ask us to walk you through the billing and POS options available for your salon.',
+    ],
+    cta: 'See Billing in a Demo',
+    shot: 'bill-1',
+    alt: 'Salon billing software screen in Swalook showing a customer bill, services and payment details.',
+  },
+  {
+    id: 'appointments',
+    title: 'Salon Appointment Software to Keep Your Day Organised',
+    paragraphs: [
+      'Use salon appointment software to see bookings and customer visits in one place. Manage appointments, check staff availability and make changes when a customer needs to reschedule.',
+      'Use the available reminder and confirmation workflows to help customers remember their appointments. Your team gets a clearer view of the day, and customers know what to expect.',
+    ],
+    cta: 'See Appointment Management in a Demo',
+    shot: 'appointments',
+    alt: 'Swalook salon appointment calendar showing daily bookings and staff availability.',
+  },
+];
+
 export const PROBLEMS = [
   {
     title: 'Customers come in, but not all of them return',
@@ -107,66 +178,63 @@ export const MORE_FEATURES = [
   {
     title: 'WhatsApp Follow-Ups',
     body: 'Find customers who may need a reminder or rebooking message. Swalook prepares follow-ups using CRM information, and your team can review and confirm the message before it is sent.',
-    image: '/images/crm-whatsapp.png',
+    shot: 'whatsapp',
     alt: 'Swalook WhatsApp inbox for salon customer follow-ups and replies.',
   },
   {
     title: 'Customer Loyalty',
     body: 'Encourage repeat visits with loyalty options, rewards and offers that fit your salon. When a customer asks for a discount, you can consider a benefit that gives them a reason to return rather than reducing the price without a plan.',
-    image: '/images/crm-loyalty.png',
+    shot: 'loyalty',
     alt: 'Swalook loyalty program with memberships, points and active customers.',
   },
   {
     title: 'Salon Memberships',
     body: 'Create membership plans that suit your services and customers. Keep membership information connected with customer profiles, visits and billing so your team can see the plan and its activity together.',
-    image: '/images/membership-dashboard.png',
-    alt: 'Swalook salon membership dashboard showing plans, visits and membership activity.',
+    shot: 'offer-membership',
+    alt: 'Swalook membership plan being created for a salon.',
   },
   {
     title: 'Inventory and Stock',
     body: 'Track products, purchases and stock information. Use the available inventory tools to see what needs attention and help your team avoid relying only on memory.',
-    image: '/images/crm-inventory.png',
+    shot: 'stock-list',
     alt: 'Swalook inventory screen showing stock levels, product list and status.',
   },
   {
     title: 'Staff and Attendance',
     body: 'Keep staff and attendance information organised alongside the other work happening in your salon.',
-    image: '/images/crm-attendance.png',
+    shot: 'attendance',
     alt: 'Swalook staff attendance screen showing present, absent and team overview.',
   },
   {
     title: 'Expenses and Business Performance',
     body: 'Keep relevant expense, purchase, sales and service information organised so you can make decisions with a clearer picture of your salon. The quality of any report depends on the information entered.',
-    image: '/images/crm-invoices.png',
-    alt: 'Swalook invoices and revenue screen showing sales, collected payments and paid bills.',
+    shot: 'expenses',
+    alt: 'Swalook expenses screen showing where salon money goes.',
   },
   {
     title: 'Multi-Branch Management',
     body: 'Manage supported customer, appointment, billing, staff and inventory workflows across locations. Compare branch activity without having to collect every update separately.',
-    image: '/images/crm-customers.png',
-    alt: 'Swalook customer CRM used to review activity across salon locations.',
+    shot: 'outlets',
+    alt: 'Swalook outlets screen comparing activity across salon branches.',
   },
   {
     title: 'Google and Meta Customer Acquisition',
     body: 'Google and Meta help bring potential customers to your salon. Swalook connects customer information with acquisition efforts, so you can better understand where enquiries come from and what happens after a customer first contacts you.',
-    image: '/images/crm-ads.png',
+    shot: 'ads',
     alt: 'Swalook Meta Ads screen for Facebook and Instagram campaigns, spend, results and campaign list.',
   },
 ];
 
 export const HOW_STEPS = [
   {
-    num: '01',
     title: 'Book your demo',
     body: 'Tell us about your salon, how many branches you have and what you want to improve.',
   },
   {
-    num: '02',
     title: 'See the workflows that matter to you',
     body: 'We will walk you through the relevant parts of Swalook, whether your priority is customer retention, billing, appointments, stock or branch management.',
   },
   {
-    num: '03',
     title: 'Decide how you want to proceed',
     body: 'If Swalook suits your salon, the team will discuss the next steps and the setup required for your business.',
   },
@@ -186,26 +254,18 @@ export const PROOF_CARDS = [
   {
     title: 'Know your customers',
     body: 'See visits, services, spending and customer status in one profile.',
-    image: '/images/crm-customers.png',
-    alt: 'Swalook customer profiles showing visits, spending and customer status.',
   },
   {
     title: 'Know who needs a follow-up',
     body: 'Review due, at-risk and inactive customers, then take the next step.',
-    image: '/images/crm-whatsapp.png',
-    alt: 'Swalook follow-up workflow for due, at-risk and inactive salon customers.',
   },
   {
     title: 'Keep daily work together',
     body: 'Connect appointments, billing, inventory and staff workflows.',
-    image: '/images/crm-appointments.png',
-    alt: 'Swalook appointments calendar connected with daily salon work.',
   },
   {
     title: 'Get a view across branches',
     body: 'Use the supported multi-branch features to compare activity across locations.',
-    image: '/images/crm-invoices.png',
-    alt: 'Swalook billing and activity view used to compare salon business performance.',
   },
 ];
 

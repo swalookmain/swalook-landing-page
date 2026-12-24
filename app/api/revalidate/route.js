@@ -12,7 +12,7 @@
 
 import { revalidateTag, revalidatePath } from 'next/cache';
 import { NextResponse } from 'next/server';
-import { clearBlogCache } from '@/lib/blog-public';
+import { POSTS_TAG, postTag } from '@/lib/blog-public';
 
 const WEBHOOK_SECRET = process.env.REVALIDATION_WEBHOOK_SECRET || 'swalook-blog-webhook-secret';
 
@@ -39,22 +39,17 @@ export async function POST(request) {
       );
     }
 
-    // Clear the in-memory API client cache so fresh data is fetched
-    clearBlogCache();
-
     // Revalidate the specific post page
     if (slug) {
       revalidatePath(`/blog/${slug}`);
     }
 
-    // Revalidate the blog listing page
-    revalidatePath('/blogs');
+    // The list, the sitemap and the feed
+    for (const path of ['/blogs', '/sitemap.xml', '/feed.xml']) revalidatePath(path);
 
-    // Revalidate by tag to catch all related pages
-    revalidateTag('blog-posts');
-    if (slug) {
-      revalidateTag(`blog-post-${slug}`);
-    }
+    // Every answer kept from the backend, and with it each article that suggests other articles
+    revalidateTag(POSTS_TAG, { expire: 0 });
+    if (slug) revalidateTag(postTag(slug), { expire: 0 });
 
     console.log(
       `[revalidate] action=${action} slug=${slug || 'none'} postId=${postId || 'none'}`,

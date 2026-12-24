@@ -9,7 +9,7 @@ export default function BlogJsonLd({
   coverImage,
   updatedAt,
 }) {
-  const imageUrl = coverImage || `${SITE_URL}/swalook-logo.webp`;
+  const imageUrl = coverImage || `${SITE_URL}/swalook-share.jpg`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -30,7 +30,7 @@ export default function BlogJsonLd({
       name: 'Swalook',
       logo: {
         '@type': 'ImageObject',
-        url: `${SITE_URL}/swalook-logo.webp`,
+        url: `${SITE_URL}/swalook-icon-512.png`,
       },
     },
     about: {

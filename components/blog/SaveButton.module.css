@@ -1,0 +1,7 @@
+.round, .wide { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; border-radius: 15px; background: #fff; color: var(--ink); font: 700 16px/1 var(--body); cursor: pointer; box-shadow: 0 4px 0 #8fcfdd; transition: transform 0.12s, box-shadow 0.12s, background-color 0.2s; }
+.round { width: 46px; }
+.wide { padding: 0 20px; }
+.round:hover, .wide:hover { background: var(--mist); }
+.round:active, .wide:active { transform: translateY(4px); box-shadow: none; }
+.round svg, .wide svg { font-size: 18px; animation: pop 0.35s cubic-bezier(0.2, 1.6, 0.4, 1); }
+@keyframes pop { from { transform: scale(0.4); } }

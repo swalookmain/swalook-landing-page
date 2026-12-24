@@ -1,0 +1,43 @@
+/* The place it stands in may limit its height: then only the list gives way */
+.nav { display: flex; flex-direction: column; min-height: 0; }
+.title { flex-shrink: 0; margin-bottom: 10px; font: 700 21px/1.2 var(--disp); }
+/* As tall as its headings, or as the screen allows. The ends fade where more is hidden. */
+.list { min-height: 0; max-height: calc(100vh - 160px); overflow-y: auto; scrollbar-width: none; scroll-behavior: smooth; }
+.list::-webkit-scrollbar { display: none; }
+.lines { position: relative; }
+.nav ol { list-style: none; }
+.nav a { display: block; padding: 8px 8px 8px 28px; border-radius: 12px; color: var(--ink-soft); font-size: 15.5px; font-weight: 500; line-height: 1.35; transition: color 0.2s, background-color 0.2s; }
+.nav a:hover { background: var(--mist); color: var(--ink); }
+.nav a:focus-visible { outline-offset: -3px; }
+.nav a[aria-current] { color: var(--ink); font-weight: 700; }
+
+/* The channel, the water in it, and the drop beside the part being read */
+.track { position: absolute; top: 12px; bottom: 12px; left: 7px; width: 5px; border-radius: 3px; background: var(--bg); overflow: hidden; }
+.track i { position: absolute; inset: 0; border-radius: 3px; background: var(--w2); transform: translateY(-100%); transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.25, 1); }
+.drop { position: absolute; top: -9px; left: 0.5px; width: 18px; height: 18px; pointer-events: none; opacity: 0; transition: transform 0.5s cubic-bezier(0.2, 1.2, 0.35, 1), opacity 0.2s; }
+.drop::before { content: ""; position: absolute; inset: 0; border: 3px solid #fff; border-radius: 0 50% 50%; rotate: 45deg; background: var(--w3); }
+.drop[data-on] { opacity: 1; }
+.toggle { display: none; }
+
+@supports (animation-timeline: scroll()) {
+  .list { mask-image: linear-gradient(transparent, #000 var(--up), #000 calc(100% - var(--down)), transparent); animation: ends linear both; animation-timeline: scroll(self); }
+  @keyframes ends {
+    0% { --up: 0px; --down: 40px; }
+    12%, 88% { --up: 40px; --down: 40px; }
+    100% { --up: 40px; --down: 0px; }
+  }
+}
+
+@media (max-width: 1000px) {
+  .title { display: none; }
+  .toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 54px; padding: 0 20px; border-radius: 16px; background: var(--bg); color: var(--ink); font: 700 17px/1 var(--body); cursor: pointer; }
+  .toggle svg { font-size: 20px; transition: transform 0.2s; }
+  .toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .list { display: none; max-height: none; margin-top: 10px; }
+  .list.open { display: block; }
+  .nav a { min-height: 46px; padding-block: 12px; font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .list { scroll-behavior: auto; }
+  .track i, .drop { transition: none; }
+}

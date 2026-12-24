@@ -1,9 +1,8 @@
-import Link from 'next/link';
-import Image from 'next/image';
-import { FiArrowRight, FiCalendar, FiBell, FiSmartphone, FiStar, FiMessageCircle, FiShield, FiClock } from 'react-icons/fi';
-import PageHero from '@/components/PageHero';
-import AnimatedSection, { StaggerContainer, StaggerItem } from '@/components/AnimatedSection';
-import styles from './MobileApp.module.css';
+import { PhoneScreens } from '@/components/aqua/Screens';
+import { Phone, Pool } from '@/components/aqua/parts';
+import DepthPhones from '@/components/reactbits/DepthPhones';
+import { Cta, Faq, Feat, Head, Hero, Rows, Section } from '@/components/aqua/sections';
+import aqua from '@/components/aqua/aqua.module.css';
 
 const path = '/mobile-app';
 const title = 'Salon Management Mobile App | Swalook';
@@ -13,93 +12,99 @@ export const metadata = {
   title,
   description,
   alternates: { canonical: path },
-  openGraph: { title, description, url: path, siteName: 'Swalook', type: 'website', locale: 'en_IN', images: ['/swalook-logo.webp'] },
-  twitter: { card: 'summary_large_image', title, description, images: ['/swalook-logo.webp'] },
+  openGraph: { title, description, url: path, siteName: 'Swalook', type: 'website', locale: 'en_IN', images: ['/swalook-share.jpg'] },
+  twitter: { card: 'summary_large_image', title, description, images: ['/swalook-share.jpg'] },
 };
 
-const features = [
-  { icon: <FiCalendar />, title: 'Manage Appointments Anywhere', desc: 'Access the appointment calendar from mobile devices, allowing you to schedule or reschedule appointments from anywhere.' },
-  { icon: <FiBell />, title: 'Mobile Notifications & Reminders', desc: 'Stay updated with notifications and timely updates for upcoming appointments.' },
-  { icon: <FiSmartphone />, title: 'Easy-to-Use Interface', desc: 'A clean, simple design. Book services, view history and manage preferences in a few taps.' },
-  { icon: <FiStar />, title: 'Personalized Recommendations', desc: 'Receive tailored suggestions based on your previous visits, preferences, and ratings, helping you discover new styles and treatments.' },
-  { icon: <FiMessageCircle />, title: 'In-App Reviews and Ratings', desc: 'Share your experiences and read feedback from other users to make informed choices about services and stylists.' },
-  { icon: <FiShield />, title: 'Secure Payment Options', desc: 'Simplify your checkout process with secure payment methods, including credit/debit cards and mobile wallets.' },
-  { icon: <FiClock />, title: 'Order History and Reminders', desc: 'Easily keep track of your past appointments and receive reminders for upcoming visits.' },
+const FEATURES = [
+  ['Live Revenue Tracking', 'Monitor real-time POS sales, UPI/card/cash payment splits, and daily branch targets from anywhere.'],
+  ['Instant Bookings & Floor View', 'Manage walk-ins, reschedule stylist slots, and check live chair availability without calling the front desk.'],
+  ['Smart Customer Alerts', 'Get instant push notifications for VIP client arrivals, birthdays, membership renewals, and at-risk clients.'],
+  ['Staff Attendance & Shifts', 'View live stylist check-ins, late arrivals, shift rosters, and daily commission earnings in real time.'],
+  ['Approve WhatsApp Follow-Ups', 'Review and approve automated 30/60/90-day win-back and appointment reminder campaigns with a single tap, keeping your chairs full effortlessly.'],
+];
+
+const POCKET = [
+  'Live appointment calendar: view daily, weekly, and monthly bookings at a glance with instant slot updates.',
+  'Instant walk-in & slot management: assign walk-ins to open chairs and confirm pending requests in seconds.',
+  'Real-time stylist schedule: track which stylists are in service, upcoming bookings, and finished appointments.',
+];
+
+const SCREENS = [
+  { title: 'Live Revenue & P&L', text: 'Daily sales, payment modes, and branch comparisons synced directly from your front-desk POS.', shot: 'phone-dashboard', alt: 'Swalook owner dashboard on a phone' },
+  { title: 'Smart Appointment Calendar', text: 'Stylist-wise slots with instant walk-in assignment and real-time chair status.', shot: 'phone-appointments', alt: 'Swalook appointments on a phone' },
+  { title: 'Staff Check-In & Commissions', text: 'Track attendance, shift rosters, and real-time stylist earnings across branches.', shot: 'staff-today', alt: 'A stylist’s day in Swalook on a phone' },
+  { title: 'WhatsApp Approval Queue', text: 'One-tap approval for automated client win-backs and appointment reminders.' },
+];
+
+const FAQS = [
+  ["Does the app sync in real time with my salon's front-desk POS?", 'Yes, every bill generated, appointment booked, or staff check-in at your front desk syncs instantaneously to your mobile app over the cloud.'],
+  ['Can I restrict what branch managers see on the mobile app?', "Absolutely. Swalook includes granular role-based access controls so owners can see multi-branch P&L while branch managers only view their assigned salon's schedule and attendance."],
+  ['How does 1-tap WhatsApp follow-up approval work?', 'Swalook automatically identifies clients due for 30, 60, or 90-day visits and queues personalized WhatsApp messages. You simply review the batch in your app and tap "Approve" to send.'],
+];
+
+const RELATED = [
+  ['/salon-dashboard-software', 'Dashboard'],
+  ['/salon-appointment-scheduling-software', 'Appointments'],
+  ['/salon-staff-attendance-software', 'Staff Management'],
+  ['/salon-crm-features', 'Salon CRM'],
 ];
 
 export default function MobileAppPage() {
   return (
     <>
-      <PageHero
-        label="Mobile App"
-        title="Your Salon, In Your Pocket."
-        highlight="Always Connected."
-        description="Manage appointments, track performance, and stay connected with customers — all from your smartphone."
-      />
-
-      {/* Intro */}
-      <section className={styles.introSection}>
-        <AnimatedSection>
-          <div className={styles.introContent}>
-            <div className={styles.introText}>
-              <h2 className="section-title">Run Your Salon From Your Phone</h2>
-              <p>
-                The Swalook mobile app puts your salon management in your pocket.
-                From appointments to customer notifications, keep track of your business on the
-                go — whether you&apos;re at the salon, commuting, or at home.
-              </p>
-            </div>
-            <AnimatedSection direction="right">
-              <div className={styles.introImage}>
-                <Image src="/images/feature-mobile.png" alt="Swalook Mobile App" width={600} height={450} style={{ width: '100%', height: 'auto', objectFit: 'cover' }} />
-              </div>
-            </AnimatedSection>
-          </div>
-        </AnimatedSection>
-      </section>
-
-      {/* Services */}
-      <section className={styles.servicesSection}>
-        <div className="section-header">
-          <AnimatedSection>
-            <span className="section-label">App Features</span>
-            <h2 className="section-title">What You Can Do with the Swalook App</h2>
-          </AnimatedSection>
+      <Hero
+        title="Run Your Salon From Your Pocket"
+        text="Track live revenue, manage appointments, approve automated WhatsApp follow-ups, and monitor staff attendance from anywhere."
+        tools={['polish', 'comb']}
+      >
+        <div className={aqua.float}>
+          <Phone name="phone-appointments" alt="Swalook appointments on a phone" className={aqua.p2} eager />
+          <Phone name="phone-dashboard" alt="Swalook owner dashboard on a phone" className={aqua.p1} eager />
         </div>
-        <AnimatedSection>
-          <div className={styles.servicesContent}>
-            <p>
-              The Swalook mobile app brings your salon CRM to your phone.
-              Customers can manage their appointments, while salon owners can check
-              dashboards, notifications and customer information from anywhere.
-            </p>
-          </div>
-        </AnimatedSection>
+      </Hero>
 
-        <StaggerContainer className={styles.featureGrid}>
-          {features.map((f) => (
-            <StaggerItem key={f.title}>
-              <div className={styles.featureCard}>
-                <div className={styles.featureIcon}>{f.icon}</div>
-                <h3>{f.title}</h3>
-                <p>{f.desc}</p>
-              </div>
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
-      </section>
+      <Section>
+        <Rows
+          title="Everything You Need on the Go"
+          items={FEATURES}
+          aside={
+            <>
+              <p className={aqua.asideText}>Full operational visibility and one-tap growth controls, built specifically for busy Indian salon owners and studio managers.</p>
+              <Pool center>
+                <PhoneScreens
+                  screens={[
+                    ['staff-today', 'A stylist’s day: check-in, hours and sales'],
+                    ['staff-month', 'A month of attendance on a phone'],
+                    ['staff-sales', 'A month of sales on a phone'],
+                    ['staff-pay', 'A month of pay on a phone'],
+                  ]}
+                  times={[3200, 3200, 3200, 3200]}
+                />
+              </Pool>
+            </>
+          }
+        />
+      </Section>
 
-      {/* CTA */}
-      <section className={styles.ctaSection}>
-        <AnimatedSection>
-          <div className={styles.ctaContent}>
-            <h2>Ready to Know Your Salon Better?</h2>
-            <Link href="/contact" className="btn btn-primary btn-lg">
-              Book a Demo <FiArrowRight />
-            </Link>
-          </div>
-        </AnimatedSection>
-      </section>
+      <Section tone="deep" after="white">
+        <Head title="Designed for Busy Salon Owners" text="Every screen is crafted for clarity, so you can check numbers, approve campaigns, and get back to your day in seconds." />
+        <DepthPhones items={SCREENS} />
+      </Section>
+
+      <Section after="deep">
+        <Feat
+          flip
+          title="Your salon in your pocket"
+          text="Stay on top of your floor schedule, walk-ins, and stylist availability without being tied to the reception desk."
+          points={POCKET}
+        >
+          <div className={aqua.center}><Phone name="phone-appointments" alt="The Swalook appointment calendar on a phone" /></div>
+        </Feat>
+      </Section>
+
+      <Faq text="Quick answers about the Swalook Mobile App for salon owners and managers." items={FAQS} related={RELATED} />
+      <Cta title="Ready to Run Your Salon From Anywhere?" text="Use Swalook to track live revenue, automate WhatsApp retention, and manage your floor from your phone." tool="scissors" />
     </>
   );
 }

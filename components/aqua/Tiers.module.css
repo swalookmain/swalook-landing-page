@@ -1,0 +1,9 @@
+.tiers { display: flex; margin-top: 20px; padding: 6px 0 10px; perspective: 900px; transform-style: preserve-3d; }
+.tiers li.silver, .tiers li.gold, .tiers li.platinum { display: flex; flex-direction: column; justify-content: space-between; width: 148px; height: 96px; padding: 12px 16px; border: 0; border-radius: 16px; font: 700 19px/1 var(--disp); transform: rotateY(24deg); transition: transform 0.35s cubic-bezier(0.2, 1, 0.3, 1); }
+.tiers li + li { margin-left: -36px; }
+.tiers li:hover { transform: rotateY(0deg) translateY(-8px) translateZ(30px); }
+.tiers svg { font-size: 19px; }
+.silver { background: #d3dee4; box-shadow: 0 5px 0 #97a9b3; }
+.gold { background: #f3cd68; box-shadow: 0 5px 0 #b98d1f; }
+.platinum { background: var(--ink); color: #fff; box-shadow: 0 5px 0 #01121b; }
+@media (max-width: 420px) { .tiers li { width: 122px; font-size: 17px; } }

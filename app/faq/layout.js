@@ -2,7 +2,7 @@ import { allFaqJsonLd } from './faq-data';
 
 const PAGE_TITLE = 'Salon CRM & Software FAQs | Swalook';
 const PAGE_DESCRIPTION =
-  'Answers to common questions about Swalook salon CRM software: appointments, billing, POS, inventory, multi-branch analytics, WhatsApp follow-ups, and booking a demo.';
+  'Answers about Swalook salon CRM software: appointments, billing, POS, inventory, multi-branch analytics, WhatsApp follow-ups, and booking a demo.';
 
 export const metadata = {
   title: PAGE_TITLE,
@@ -15,6 +15,7 @@ export const metadata = {
     siteName: 'Swalook',
     type: 'website',
     locale: 'en_IN',
+    images: ['/swalook-share.jpg'],
   },
   twitter: {
     title: PAGE_TITLE,

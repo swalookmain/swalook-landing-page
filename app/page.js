@@ -1,580 +1,284 @@
-'use client';
-
-import { useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
-import {
-  FiAlertCircle,
-  FiArrowRight,
-  FiAward,
-  FiBarChart2,
-  FiBell,
-  FiCalendar,
-  FiCheckCircle,
-  FiClock,
-  FiDatabase,
-  FiDollarSign,
-  FiFileText,
-  FiGlobe,
-  FiHeart,
-  FiMail,
-  FiMessageCircle,
-  FiMessageSquare,
-  FiMoon,
-  FiPackage,
-  FiPlus,
-  FiRepeat,
-  FiSmile,
-  FiStar,
-  FiTarget,
-  FiUserCheck,
-  FiUserPlus,
-  FiUsers,
-} from 'react-icons/fi';
-import AnimatedSection, { StaggerContainer, StaggerItem } from '@/components/AnimatedSection';
+import { FiAward, FiClock, FiHeart, FiRefreshCw, FiShoppingBag, FiUser } from 'react-icons/fi';
+import { PhoneScreens, SalonScene, StepScreens, Tank } from '@/components/aqua/Screens';
+import Sea from '@/components/aqua/Sea';
+import { Buttons, Phone, Pic, Shot, Wave, cx } from '@/components/aqua/parts';
+import { Chat } from '@/components/aqua/scenes';
+import StockBottles from '@/components/reactbits/StockBottles';
+import { Cta, Depth, Faq, Feat } from '@/components/aqua/sections';
+import aqua from '@/components/aqua/aqua.module.css';
+import { BILL_SCREENS, BILL_STEPS, LIFECYCLE, STAFF_PHONE, WHATSAPP_LINK } from '@/lib/salon-copy';
 import styles from './Home.module.css';
 
-const heroHighlights = ['Salon CRM', 'Appointments', 'Billing','Inventory','Staff','Attendance','Automated WhatsApp','Google Ads','Meta Ads','Automated Marketing', 'Analytics'];
+const PROBLEMS = ['Missed bookings', 'Out of stock again', 'Who stopped coming', 'Salary maths'];
 
-const customerTypes = [
-  { icon: <FiUserPlus />, title: 'New Customers', desc: 'See how many new customers your salon is getting.' },
-  { icon: <FiRepeat />, title: 'Repeat Customers', desc: 'Know who is coming back and how often.' },
-  { icon: <FiAlertCircle />, title: 'At-Risk Customers', desc: 'Find customers whose visits are slowing down.' },
-  { icon: <FiMoon />, title: 'Dormant Customers', desc: 'Find customers who haven\'t visited for a while.' },
+const TRACKED = [
+  'Customer Lifecycle',
+  'Customer Loyalty',
+  'Profitable Services',
+  'Total Expenditure',
+  'Business Analysis',
+  'Staff Management',
+  'Salon Target',
 ];
 
-const customerProfileFields = [
-  'Last Visit',
-  'Total Visits',
-  'Services',
-  'Total Spend',
-  'Average Spend',
-  'Appointment History',
-  'Customer Status',
+const INSIGHTS = [
+  [FiRefreshCw, 'Customer Lifecycle Tracking'],
+  [FiClock, 'Customer Service History'],
+  [FiShoppingBag, 'Customer Product Preference'],
+  [FiUser, 'Customer Staff Preference'],
+  [FiAward, 'High-Value Customers'],
+  [FiHeart, 'Memberships and Loyalty'],
 ];
 
-const followUpCards = [
-  { icon: <FiCalendar />, title: 'Due for a Visit', desc: 'Find customers who may be ready for their next service.' },
-  { icon: <FiAlertCircle />, title: 'At Risk', desc: 'Find customers whose visit pattern is changing.' },
-  { icon: <FiMoon />, title: 'Dormant', desc: 'Find customers who haven\'t visited recently.' },
-  { icon: <FiUserPlus />, title: 'First-Time Customers', desc: 'Follow up after a customer\'s first visit.' },
-  { icon: <FiStar />, title: 'High-Value Customers', desc: 'Identify customers who spend more or visit more often.' },
+const WAYS = [
+  ['Personalized Customer Engagement', 'Reach out to customers through personalized WhatsApp messages and calls based on their preferences, purchase behavior, and service history.', 'customer-favourites', 'Favourite services, products and stylist of one customer'],
+  ['Reward Customer Loyalty', 'Introduce loyalty points that customers earn with every service and redeem on future visits, giving them more reasons to keep coming back.', 'loyalty-points', 'Loyalty points of each customer'],
+  ['Create Memberships & Coupons', 'Design attractive membership plans and discount coupons that customers can use on their first and subsequent visits.', 'offer-membership', 'Offering a membership while billing'],
+  ['Turn Customers into Brand Advocates', 'Make memberships and coupons transferable, allowing customers to share exclusive benefits with their friends and family, bringing new customers to your salon through referrals.', 'coupons', 'Prepaid coupons in Swalook'],
+  ['Drive Repeat Product Sales', "Recommend and sell personalized products based on customers' previous purchases. Automatically remind them when it's time to replenish or top up their favorite products.", 'bill-products', 'Adding products to a bill'],
 ];
 
-const whyReasons = [
-  { icon: <FiDatabase />, title: 'One Customer Database', desc: 'Keep customer information, appointments, services and billing together.' },
-  { icon: <FiTarget />, title: 'Built Around Your CRM', desc: 'Your customer data is at the centre of the platform.' },
-  { icon: <FiMessageCircle />, title: 'WhatsApp Follow-Ups', desc: 'Reach customers who need attention without manually sorting lists.' },
-  { icon: <FiRepeat />, title: 'Customer Retention', desc: 'Find customers who are due, at risk or inactive.' },
-  { icon: <FiUserPlus />, title: 'New Customer Acquisition', desc: 'Use Google and Meta to help bring in new customers.' },
-  { icon: <FiSmile />, title: 'Simple to Use', desc: 'Your team can use it without needing to be tech experts.' },
+const WHO = [
+  ['who-independent', 'A salon owner checks her business on a laptop at the front desk', 'Independent Salons', "Salons operating 1 branch can manage invoicing, appointments, inquiries, expenses, inventory, staff from 1 single platform while tracking the salon's growth from the Unified Dashboard."],
+  ['who-branches', 'An owner of several salons beside a screen that shows every branch', 'Salons with Multiple Branches and Locations', 'Several branches managed by a single owner can easily follow customers and performance across every branch and location in 1 single view while managing daily salon operations. Track customer lifecycle journey and retain customers by automated 2-way WhatsApp messages.'],
+  ['who-franchise', 'Two staff members of a franchise salon use a tablet at reception', 'Salons Operating on a Franchise Model', "Franchise owners can now keep customer lifecycle, memberships and loyalty consistent across outlets, while tracking how each one performs through Swalook's Unified Dashboard. Swalook enables insights to the owner to see low/non-performing outlets, enabling owners to take actions to help them become profitable."],
 ];
 
-const featureGroups = [
-  { icon: <FiUsers />, title: 'Salon CRM', desc: 'Keep customer profiles, visits, services and spending in one place.', link: '/salon-crm-features' },
-  { icon: <FiCalendar />, title: 'Appointments', desc: 'Schedule, confirm, reschedule, and reduce booking confusion.', link: '/salon-appointment-scheduling-software' },
-  { icon: <FiFileText />, title: 'Billing & POS', desc: 'Create fast bills, manage payments, and keep billing accurate.', link: '/salon-invoice-software' },
-  { icon: <FiMessageSquare />, title: 'Inquiries & Leads', desc: 'Track every lead, follow up faster, and convert more enquiries.', link: '/salon-inquiry-management' },
-  { icon: <FiPackage />, title: 'Inventory', desc: 'Monitor stock, usage, and replenishment before products run out.', link: '/salon-inventory-management-software' },
-  { icon: <FiUserCheck />, title: 'Staff & Attendance', desc: 'Track attendance, shifts, and staff performance in one place.', link: '/salon-staff-attendance-software' },
-  { icon: <FiDollarSign />, title: 'Expenses & Purchasing', desc: 'Track expenses, purchases, and costs to protect margins.', link: '/salon-expense-management-software' },
-  { icon: <FiHeart />, title: 'Customer Loyalty', desc: 'Build repeat visits with rewards, combos, and special offers.', link: '/salon-loyalty-program-software' },
-  { icon: <FiCheckCircle />, title: 'Membership', desc: 'Create flexible membership plans, give customers clear benefits and manage every membership from the same system you use for customer profiles, visits and billing.', link: '/salon-membership-software' },
-  { icon: <FiMessageCircle />, title: 'WhatsApp Automation', desc: 'Send follow-ups and campaigns to the right customers on WhatsApp.', link: '/whatsapp-marketing' },
-  { icon: <FiMail />, title: 'Marketing', desc: 'Run campaigns based on your customers instead of one offer for everyone.', link: '/salon-marketing-templates' },
-  { icon: <FiGlobe />, title: 'Google & Meta', desc: 'Use your customer data to help bring in new customers.', link: '/customer-acquisition' },
-  { icon: <FiBarChart2 />, title: 'Analytics', desc: 'See sales, customers, services and daily performance at a glance.', link: '/salon-analytics-software' },
+const MODULES = [
+  ['Appointments', 'appointments'],
+  ['Invoicing & GST', 'invoices'],
+  ['Salon CRM', 'customers'],
+  ['WhatsApp', 'whatsapp'],
+  ['Inventory', 'inventory'],
+  ['Staff & Payroll', 'payroll'],
+  ['Loyalty', 'loyalty'],
+  ['Analytics', 'analytics'],
 ];
 
-const retentionItems = [
-  { icon: <FiUserPlus />, title: 'First Visit', desc: 'Follow up after a customer\'s first visit.' },
-  { icon: <FiCalendar />, title: 'Next Visit', desc: 'Remind them when their next service is due.' },
-  { icon: <FiRepeat />, title: 'Regular Customer', desc: 'Keep them coming back with offers and loyalty.' },
-  { icon: <FiAward />, title: 'Loyal Customer', desc: 'Know your best customers and look after them.' },
+const FAQS = [
+  ['How do we get started with Swalook?', 'Book a demo and our team will show you how Swalook works for your salon.'],
+  ['Does Swalook support GST-compliant invoicing?', "Yes. Swalook generates GST-ready invoices with CGST/SGST breakdowns, supports split payments (UPI, card, cash, wallet), and sends digital bills directly to your client's WhatsApp."],
+  ['Can we manage multiple branches or franchise outlets?', 'Absolutely. You get a centralized owner dashboard to monitor all branches, sync memberships and loyalty points across outlets, and spot underperforming locations early.'],
+  ['How does WhatsApp automation work?', 'Swalook automatically triggers appointment confirmations, feedback requests, birthday offers, and 30/60/90-day win-back messages without any manual effort from your front desk.'],
 ];
-
-const noShowItems = [
-  { icon: <FiBell />, title: 'Automated reminders', desc: 'Send appointment reminders before visits so customers do not forget.' },
-  { icon: <FiCalendar />, title: 'Easy confirmations', desc: 'Let customers confirm or reschedule quickly to protect your calendar.' },
-  { icon: <FiClock />, title: 'Timely follow-up', desc: 'Nudge clients before and after appointments to keep the schedule full.' },
-  { icon: <FiCheckCircle />, title: 'Better front-desk visibility', desc: 'Help your team manage the day with clear booking and status updates.' },
-];
-
-const useCases = [
-  {
-    title: 'Independent Salons',
-    desc: 'Manage customers, appointments and daily operations from one place.',
-    image: '/images/crm-appointments.png',
-  },
-  {
-    title: 'Growing Salons',
-    desc: 'Get better visibility into customers, staff and revenue.',
-    image: '/images/crm-invoices.png',
-  },
-  {
-    title: 'Multi-Branch Salons',
-    desc: 'Manage multiple locations and compare performance.',
-    image: '/images/crm-customers.png',
-  },
-];
-
-const faqItems = [
-  { q: 'What is Swalook?', a: 'Swalook is salon management software with a built-in CRM that helps you manage your salon, understand your customers and take action.' },
-  { q: 'How does Swalook help bring customers back?', a: 'Swalook uses your CRM data to find customers who are due for a visit, at risk or dormant, and helps you reach them through WhatsApp.' },
-  { q: 'Can Swalook help me get new customers?', a: 'Yes. Swalook connects your CRM with Google and Meta so your customer information can help guide your acquisition efforts.' },
-  { q: 'Do I need to be good with technology to use Swalook?', a: 'No. Swalook finds the customers who need attention. You review what is happening and click to confirm the action.' },
-  { q: 'Does Swalook work for multi-branch salons?', a: 'Yes. You can manage multiple locations and compare how each branch is performing.' },
-  { q: 'Can I see Swalook before deciding?', a: 'Yes. Book a demo and we\'ll show you how Swalook can help you manage your customers, simplify daily work and grow your business.' },
-];
-
-function SectionHeading({ eyebrow, title, subtitle, align = 'center' }) {
-  return (
-    <div className={`${styles.sectionHeading} ${align === 'left' ? styles.sectionHeadingLeft : ''}`}>
-      <AnimatedSection>
-        {eyebrow ? <span className="section-label">{eyebrow}</span> : null}
-        <h2 className="section-title">{title}</h2>
-        {subtitle ? <p className="section-subtitle">{subtitle}</p> : null}
-      </AnimatedSection>
-    </div>
-  );
-}
-
-
-function InfoCard({ icon, title, desc }) {
-  return (
-    <div className={styles.infoCard}>
-      <div className={styles.infoIcon}>{icon}</div>
-      <h3>{title}</h3>
-      <p>{desc}</p>
-    </div>
-  );
-}
-
-function FAQItem({ question, answer, id, open, onToggle }) {
-  const buttonId = `faq-question-${id}`;
-  const panelId = `faq-answer-${id}`;
-
-  return (
-    <div className={styles.faqItem}>
-      <button
-        type="button"
-        id={buttonId}
-        className={styles.faqQuestion}
-        onClick={onToggle}
-        aria-expanded={open}
-        aria-controls={panelId}
-      >
-        <span>{question}</span>
-        <FiPlus className={`${styles.faqIcon} ${open ? styles.faqIconOpen : ''}`} />
-      </button>
-      <div
-        id={panelId}
-        className={`${styles.faqAnswer} ${open ? styles.faqAnswerOpen : ''}`}
-        role="region"
-        aria-labelledby={buttonId}
-        hidden={!open}
-      >
-        <div className={styles.faqAnswerInner}>{answer}</div>
-      </div>
-    </div>
-  );
-}
 
 export default function HomePage() {
-  const [openFaq, setOpenFaq] = useState(null);
-
   return (
     <>
-      <section className={styles.hero}>
-        <div className={styles.heroBackdrop} aria-hidden="true">
-          <span className={styles.heroOrbOne} />
-          <span className={styles.heroOrbTwo} />
-          <span className={styles.heroGrid} />
-        </div>
-
-        <div className={styles.heroContent}>
-          <div className={styles.heroInner}>
-            <AnimatedSection className={styles.heroCopy} direction="left">
-              <h1 className={styles.heroTitle}>
-                Salon Management Software That Helps You Grow
-              </h1>
-              <div className={styles.heroDescGroup}>
-                <p className={styles.heroDesc}>
-                  Running a salon is more than appointments and billing.
-                </p>  
-                <p className={styles.heroDesc}>
-                  Swalook helps you get new customers, bring old customers back, understand your customers, and manage your salon automatically - All in one place.                
-                </p>
-              </div>
-
-              <div className={styles.heroActions}>
-                <Link href="/contact" className="btn btn-primary btn-lg">
-                  Book a Demo <FiArrowRight />
-                </Link>
-                <Link href="#how-it-works" className="btn btn-outline btn-lg">
-                  See How It Works
-                </Link>
-              </div>
-
-            </AnimatedSection>
-
-            <AnimatedSection className={styles.heroVisualWrap} direction="right">
-              <div className={styles.heroVisual}>
-                <div className={styles.heroVisualFrame}>
-                  <div className={styles.heroDeviceBar}>
-                    <span />
-                    <span />
-                    <span />
-                  </div>
-                  <Image
-                    src="/images/crm-customers.png"
-                    alt="Salon CRM software in Swalook showing customer profiles, visit history and customer status."
-                    width={1600}
-                    height={880}
-                    className={styles.heroShot}
-                    priority
-                  />
-                </div>
-              </div>
-            </AnimatedSection>
+      <section className={cx(aqua.hero, styles.hero)}>
+        <div className={aqua.in}>
+          <div className={styles.words}>
+            <h1 className={styles.title}>Salon Management Software That Helps You Grow</h1>
+            <p className={aqua.sub}>Running a Salon is much more than just appointments and billing.</p>
+            <p className={aqua.lead}>
+              Swalook helps salon owners to retain their current customers, acquire new customers via automated marketing
+              activities through WhatsApp, Meta and Google, while managing daily operations like invoicing, appointments,
+              inquiries, expenses, inventory, staff and much more.
+            </p>
+            <Buttons section="home_hero" terms second={<Link href="/free-trial" className={aqua.b2}>Start a Free Trial*</Link>} />
           </div>
         </div>
-
-        <div className={styles.heroMarqueeContainer}>
-          <div className={styles.heroMarqueeTrack}>
-            {[...heroHighlights, ...heroHighlights].map((item, idx) => (
-              <div key={`${item}-${idx}`} className={styles.heroTrustItem}>
-                {item}
-              </div>
-            ))}
-          </div>
-        </div>
+        <SalonScene />
       </section>
 
-      <section className={styles.routeSection}>
-        <div className={styles.sectionShell}>
-          <SectionHeading
-            eyebrow="The Customer Problem"
-            title="Getting Customers Is Hard. Losing Them Is Easier."
-          />
-          <AnimatedSection>
-            <div className={styles.problemCopy}>
-              <p>You spend money and time getting a customer into your salon.</p>
-              <p>Then they leave.</p>
-              <p>Some come back. Some don&apos;t.</p>
-              <p>Some become regular customers. Some disappear after one visit.</p>
-              <p>Most salon owners don&apos;t have the time to keep track of all of this manually.</p>
-              <p className={styles.problemCopyLead}>
-                Swalook helps you keep track of what is happening with your customers and gives you the tools to act.
+      <Sea tools={[['comb', 0.06, 0.3], ['polish', 0.31, 0.12], ['spray', 0.62, 0.22]]}>
+        <div className={aqua.body}>
+          <div className={aqua.in}>
+            <div className={styles.problems}>{PROBLEMS.map((x) => <p key={x}>{x}</p>)}</div>
+            <p className={styles.modules}>
+              Salon CRM, Appointments, Billing, Inventory, Staff, WhatsApp Automation, Google Ads, Meta Ads, Analytics,
+              Loyalty, Campaigns
+            </p>
+          </div>
+        </div>
+      </Sea>
+
+      <section className={styles.hard}>
+        <div className={aqua.in}>
+          <h2>Getting Customers Is Hard. Losing Them Is Easier.</h2>
+          <div className={styles.half}>
+            <div>
+              <p>
+                Salon owners invest significant time, money, and effort in acquiring new customers. Yet, retaining them and
+                bringing them back consistently remains a major challenge.
+              </p>
+              <p>
+                Today, most salons still rely on manual WhatsApp messages and SMS to stay connected with customers. Without
+                an intelligent CRM or visibility into customer lifecycles, valuable opportunities to re-engage customers are
+                often missed, resulting in lost appointments and revenue.
               </p>
             </div>
-          </AnimatedSection>
-          <StaggerContainer className={styles.whyGrid}>
-            {customerTypes.map((item) => (
-              <StaggerItem key={item.title}>
-                <InfoCard {...item} />
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </div>
-      </section>
-
-      <section id="how-it-works" className={styles.aboutSection}>
-        <div className={styles.sectionShell}>
-          <div className={styles.aboutGrid}>
-            <AnimatedSection direction="left">
-              <div className={styles.aboutImage}>
-                <Image
-                  src="/images/crm-customers.png"
-                  alt="Salon CRM software in Swalook showing customer profiles, visit history and customer status."
-                  width={1600}
-                  height={880}
-                  className={styles.aboutImg}
-                  priority={false}
-                />
-              </div>
-            </AnimatedSection>
-            <AnimatedSection direction="right">
-              <div className={styles.aboutContent}>
-                <span className="section-label">Salon CRM</span>
-                <h2>Your Salon CRM Should Do More Than Store Customer Details</h2>
-                <p>A customer name and phone number are not enough.</p>
-                <p>
-                  Your salon CRM should tell you about the customer&apos;s visits, services, spending and history.
-                  Swalook brings this information together in one place.
-                </p>
-                <div className={styles.heroTrustStrip}>
-                  {customerProfileFields.map((field) => (
-                    <div key={field} className={styles.heroTrustItem}>
-                      {field}
-                    </div>
-                  ))}
-                </div>
-                <p className={styles.aboutHighlight}>Know your customers before deciding what to do next.</p>
-                <div className={styles.aboutActions}>
-                  <Link href="/contact" className="btn btn-primary">
-                    Book a Demo
-                  </Link>
-                  <Link href="/salon-crm-features" className="btn btn-outline">
-                    Explore Salon CRM
-                  </Link>
-                </div>
-              </div>
-            </AnimatedSection>
+            <Shot name="ads" alt="Google and Meta Ads in Swalook" rise tilt />
           </div>
-        </div>
-      </section>
-
-      <section className={styles.provideSection}>
-        <div className={styles.sectionShell}>
-          <SectionHeading
-            eyebrow="Follow-Ups"
-            title="Stop Trying to Remember Who Needs a Follow-Up"
-            subtitle="You probably have customers who are due for their next visit. You probably also have customers who haven't visited in months. The problem is finding them. Swalook uses your CRM data to identify these customers and helps you reach them through WhatsApp."
-          />
-          <StaggerContainer className={styles.whyGrid}>
-            {followUpCards.map((item) => (
-              <StaggerItem key={item.title}>
-                <InfoCard {...item} />
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-
-          <AnimatedSection delay={0.2}>
-            <div className={styles.sectionNote}>
-              <strong className={styles.sectionNoteTitle}>Review. Click. Confirm.</strong>
-              <p>You don&apos;t have to become a technology expert.</p>
-              <Link href="/whatsapp-marketing" className="btn btn-outline">
-                See WhatsApp Automation <FiArrowRight />
-              </Link>
+          <div className={styles.half}>
+            <div>
+              <p className={styles.turn}>Swalook changes that entirely.</p>
+              <p>
+                Swalook automates customer engagement and retention, proactively reaching out to customers at the right time
+                with the right message. Its intelligent CRM tracks every customer&apos;s lifecycle, automatically categorizing
+                them as New, Active, Dormant, At-Risk, or Lost.
+              </p>
+              <p>
+                By combining lifecycle intelligence with individual service history, Swalook triggers personalized, automated
+                communication that brings customers back before they are lost.
+              </p>
             </div>
-          </AnimatedSection>
-        </div>
-      </section>
-
-      <section className={styles.whySection}>
-        <div className={styles.sectionShell}>
-          <SectionHeading
-            eyebrow="Why Swalook"
-            title="Why Salon Owners Choose Swalook"
-          />
-          <StaggerContainer className={styles.whyGrid}>
-            {whyReasons.map((reason) => (
-              <StaggerItem key={reason.title}>
-                <InfoCard {...reason} />
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </div>
-      </section>
-
-      <section className={styles.servicesSection}>
-        <div className={styles.sectionShell}>
-          <SectionHeading
-            eyebrow="Features"
-            title="Everything You Need to Run and Grow Your Salon"
-          />
-          <StaggerContainer className={styles.servicesGrid}>
-            {featureGroups.map((feature) => (
-              <StaggerItem key={feature.title}>
-                <Link href={feature.link} className={styles.serviceCard}>
-                  <div className={styles.serviceIcon}>{feature.icon}</div>
-                  <h3>{feature.title}</h3>
-                  <p>{feature.desc}</p>
-                  <span className={styles.serviceLink}>Learn More <FiArrowRight /></span>
-                </Link>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </div>
-      </section>
-
-      <section className={styles.mobileAppSection}>
-        <div className={styles.sectionShell}>
-          <SectionHeading
-            eyebrow="Customer Retention"
-            title="Turn More First-Time Customers Into Repeat Customers"
-            subtitle="Getting a new customer is only the first step. The next question is simple: Will they come back?"
-            align="left"
-          />
-
-          <div className={styles.splitGrid}>
-            <AnimatedSection direction="left">
-              <div className={styles.splitMedia}>
-                <Image
-                  src="/images/crm-whatsapp.png"
-                  alt="Swalook WhatsApp inbox for salon customer follow-ups and replies."
-                  width={1600}
-                  height={880}
-                  className={styles.splitMediaImage}
-                />
-              </div>
-            </AnimatedSection>
-
-            <StaggerContainer className={styles.featureList}>
-              {retentionItems.map((item) => (
-                <StaggerItem key={item.title}>
-                  <div className={styles.featureItem}>
-                    <div className={styles.featureItemIcon}>{item.icon}</div>
-                    <div>
-                      <h4>{item.title}</h4>
-                      <p>{item.desc}</p>
-                    </div>
-                  </div>
-                </StaggerItem>
-              ))}
-            </StaggerContainer>
+            <Shot name="whatsapp-chat" alt="WhatsApp inbox in Swalook" rise tilt />
           </div>
+          <p className={styles.result}>
+            The result? Swalook helps salon owners recover over 70% of potentially lost revenue by identifying missed
+            opportunities, reactivating inactive customers, and turning one-time visitors into loyal, repeat customers.
+          </p>
+        </div>
+      </section>
+      <Depth items={LIFECYCLE} />
 
-          <AnimatedSection delay={0.2}>
-            <p className={styles.sectionNote}>
-              Swalook helps you identify customers who are due, at risk or inactive so you can take action at the right time.
+      <section className={cx(aqua.deep, styles.crm)}>
+        <div className={cx(aqua.in, styles.crmGrid)}>
+          <div>
+            <h2>Your Salon CRM Should Do More Than Just Store Customer Details.</h2>
+            <p>
+              One of the biggest concerns for salon owners is losing valuable business data. But the real problem isn&apos;t
+              just protecting that data, it&apos;s knowing how to use it effectively.
             </p>
-          </AnimatedSection>
+            <p>
+              Many salons across India already use software to store information about their customers, staff, inventory, and
+              business operations. However, simply collecting data doesn&apos;t translate into business growth. Without
+              meaningful insights and analysis, valuable information remains untapped.
+            </p>
+            <p className={styles.turn}>Swalook takes salon management to the next level.</p>
+            <p>
+              Powered by AI and intelligent analytics, Swalook goes beyond traditional CRM capabilities. It tracks and
+              analyses every aspect of your salon business, from customer behavior and service history to inventory, staff
+              performance, and expenses, to give salon owners a clear picture of their overall business performance and
+              profitability.
+            </p>
+            <h3>The Result?</h3>
+            <p>
+              Salon owners gain actionable insights, understand what&apos;s driving profits and what&apos;s impacting costs,
+              and make smarter, data-driven decisions to improve operational efficiency, increase profitability, and
+              accelerate business growth.
+            </p>
+            <p className={styles.turn}>Don&apos;t just collect business data. Turn data into intelligence.</p>
+            <Buttons section="home_crm" second={<Link href="/contact" className={aqua.b2}>Talk to an Expert</Link>} />
+          </div>
+          <div className={styles.crmSide}>
+            <div className={styles.menuShot} data-rise="" data-tilt="">
+              <Pic name="customers-full" alt="Customers in Swalook, with one customer's profile open" className={styles.screen} />
+              <Pic name="crm-menu" alt="The Swalook menu, with Customers selected" className={styles.menuBar} />
+            </div>
+            <ul className={styles.tracked}>{TRACKED.map((x) => <li key={x}>{x}</li>)}</ul>
+          </div>
         </div>
       </section>
 
-      <section className={styles.testimonialsSection}>
-        <div className={styles.sectionShell}>
-          <SectionHeading
-            eyebrow="No-Shows"
-            title="Reduce No-Shows and Keep Your Calendar Full"
-            subtitle="Swalook reduces salon appointment no-shows by up to 35% using automated WhatsApp reminders."
-          />
+      <Wave front="var(--white)" back="#0b7896" behind="var(--w6)" />
+      <section className={aqua.band}>
+        <div className={aqua.in}>
+          <StepScreens steps={BILL_STEPS} screens={BILL_SCREENS}>
+            <h2>Bill in four steps.</h2>
+            <p className={styles.under}>Fast GST-compliant checkout designed for busy salon front desks.</p>
+          </StepScreens>
+          <Feat title="Bring them back." text="Automated 30/60/90-day win-back messages, appointment reminders, and 1-click booking replies—all running on autopilot.">
+            <Shot name="campaigns" alt="Campaigns in Swalook" />
+            <div className={aqua.over}><Chat /></div>
+          </Feat>
+          <Feat flip title="Stock that counts itself." text="Every billed service or retail sale auto-deducts inventory and alerts you before bestsellers run out.">
+            <Shot name="stock-list" alt="Product stock in Swalook" />
+            <div className={aqua.over}><StockBottles /></div>
+          </Feat>
+          <Feat title="Attendance in. Salaries out." text="Track staff check-ins, service commissions, and monthly payouts automatically—zero spreadsheet errors.">
+            <Shot name="payroll" alt="Payroll in Swalook" />
+            <PhoneScreens screens={STAFF_PHONE} className={aqua.over} />
+          </Feat>
+          <Feat flip title="Every outlet. One view." text="Compare branch revenue, staff utilization, and client retention in real time from one unified dashboard.">
+            <Shot name="outlets-overview" alt="All outlets in Swalook" />
+          </Feat>
+        </div>
+      </section>
 
-          <div className={styles.splitGrid}>
-            <StaggerContainer className={styles.testimonialGrid}>
-              {noShowItems.map((item) => (
-                <StaggerItem key={item.title}>
-                  <div className={styles.testimonialCard}>
-                    <div className={styles.testimonialIcon}>{item.icon}</div>
-                    <h3>{item.title}</h3>
-                    <p>{item.desc}</p>
-                  </div>
-                </StaggerItem>
+      <Wave front="var(--w1)" back="var(--bg)" behind="var(--white)" />
+      <section className={`${aqua.band} ${aqua.w1}`}>
+        <div className={aqua.in}>
+          <div className={styles.still}>
+            <div>
+              <h2>Still Managing Your Salon with Registers, Excel Sheets, or Basic Software?</h2>
+              <p className={styles.strong}>
+                It&apos;s time to move beyond traditional salon management and embrace Swalook - Your All-in-One Revenue
+                Generation Platform.
+              </p>
+              <p>
+                Salon owners no longer need to depend on outdated methods or basic software that simply records transactions.
+                Swalook helps you actively generate more revenue by turning customer insights into personalized engagement,
+                loyalty, and repeat business.
+              </p>
+            </div>
+            <ul className={styles.boxes}>
+              {INSIGHTS.map(([Icon, label]) => (
+                <li key={label} data-tilt="">
+                  <Icon aria-hidden="true" />
+                  {label}
+                </li>
               ))}
-            </StaggerContainer>
-
-            <AnimatedSection direction="right">
-              <div className={styles.splitMedia}>
-                <Image
-                  src="/images/crm-appointments.png"
-                  alt="Swalook salon appointment calendar showing daily bookings and staff availability."
-                  width={1600}
-                  height={880}
-                  className={styles.splitMediaImage}
-                />
-              </div>
-            </AnimatedSection>
+            </ul>
           </div>
+          <p className={styles.turn}>Here&apos;s how Swalook helps you grow your salon business:</p>
+          <ol className={styles.ways}>
+            {WAYS.map(([title, text, image, alt]) => (
+              <li key={title}>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+                <Pic name={image} alt={alt} data-rise="" data-tilt="" />
+              </li>
+            ))}
+          </ol>
+          <p className={styles.strong}>
+            The Result? Higher customer retention, stronger customer loyalty, increased repeat purchases, and a steady stream
+            of new customers through referrals.
+          </p>
+          <p className={styles.measure}>
+            With Swalook, you&apos;re not just managing your salon. You&apos;re building a business that continuously generates
+            revenue.
+          </p>
+          <Buttons section="home_grow" second={<Link href="/contact" className={aqua.b2}>Talk to an Expert</Link>} />
         </div>
       </section>
+      <Wave front="var(--white)" back="var(--w2)" behind="var(--w1)" />
 
-      <section className={styles.featuresOverview}>
-        <div className={styles.sectionShell}>
-          <SectionHeading
-            eyebrow="Who It's For"
-            title="Built for Salons That Want to Grow"
-          />
-          <div className={styles.featureRows}>
-            {useCases.map((item, i) => (
-              <div key={item.title} className={`${styles.featureRow} ${i % 2 !== 0 ? styles.featureRowReverse : ''}`}>
-                <AnimatedSection direction={i % 2 === 0 ? 'left' : 'right'}>
-                  <div className={styles.featureImageBox}>
-                    <Image
-                      src={item.image}
-                      alt={item.title}
-                      width={1600}
-                      height={880}
-                      className={styles.featureImage}
-                      priority={i === 0}
-                    />
-                  </div>
-                </AnimatedSection>
-                <AnimatedSection direction={i % 2 === 0 ? 'right' : 'left'}>
-                  <div className={styles.featureTextBox}>
-                    <h3>{item.title}</h3>
-                    <p>{item.desc}</p>
-                  </div>
-                </AnimatedSection>
-              </div>
+      <section className={aqua.band}>
+        <div className={aqua.in}>
+          <h2>Who is Swalook For?</h2>
+          <div className={styles.who}>
+            {WHO.map(([image, alt, title, text]) => (
+              <article key={title}>
+                <Pic name={image} alt={alt} data-tilt="" />
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className={styles.ctaSection}>
-        <div className={styles.sectionShell}>
-          <AnimatedSection>
-            <div className={styles.ctaContent}>
-              <div className={styles.ctaIntro}>
-                <span className="section-label">Get more customers. Understand their value. Bring them back.</span>
-                <h2>Ready to Know Your Salon Better?</h2>
-                <p>
-                  See how Swalook can help you manage your salon, understand your customers, bring them back and find new ones.
-                </p>
-              </div>
-
-              <div className={styles.ctaGrid}>
-                <div className={styles.ctaBenefit}>
-                  <FiUserPlus />
-                  <div>
-                    <h3>Get more customers</h3>
-                    <p>Use CRM data and Google/Meta to support customer acquisition.</p>
-                  </div>
-                </div>
-                <div className={styles.ctaBenefit}>
-                  <FiRepeat />
-                  <div>
-                    <h3>Bring customers back</h3>
-                    <p>Use CRM data and WhatsApp to follow up with customers who are due, at risk or dormant.</p>
-                  </div>
-                </div>
-                <div className={styles.ctaBenefit}>
-                  <FiStar />
-                  <div>
-                    <h3>Know which customers matter</h3>
-                    <p>Use customer, appointment and billing data to understand customer value.</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className={styles.ctaActions}>
-                <Link href="/contact" className="btn btn-primary btn-lg">
-                  Book a Demo <FiArrowRight />
-                </Link>
-              </div>
-            </div>
-          </AnimatedSection>
+      <section className={`${aqua.band} ${styles.all}`}>
+        <div className={aqua.in}>
+          <h2>Everything Your Salon Needs in One Place</h2>
+          <Tank items={MODULES} />
         </div>
       </section>
 
-      <section className={styles.faqPreview}>
-        <div className={styles.sectionShell}>
-          <SectionHeading
-            eyebrow="FAQ"
-            title="Frequently Asked Questions"
-          />
-          <div className={styles.faqList}>
-            {faqItems.map((item, i) => (
-              <AnimatedSection key={item.q} delay={i * 0.05}>
-                <FAQItem
-                  id={i}
-                  question={item.q}
-                  answer={item.a}
-                  open={openFaq === i}
-                  onToggle={() => setOpenFaq(openFaq === i ? null : i)}
-                />
-              </AnimatedSection>
-            ))}
-            <div className={styles.faqMoreLink}>
-              <Link href="/faq" className="btn btn-outline">
-                More Questions <FiArrowRight />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Faq items={FAQS} />
+      <Cta
+        section="home_cta"
+        title="Ready to know your salon better?"
+        text="Join forward-thinking Indian salon owners turning daily operations into predictable, automated revenue."
+        second={<a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className={aqua.b2}>WhatsApp</a>}
+      >
+        <Phone name="book-4" alt="Booking request sent, on a phone" />
+      </Cta>
     </>
   );
 }

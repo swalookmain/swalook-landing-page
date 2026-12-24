@@ -1,22 +1,25 @@
 import Script from 'next/script';
+import { DM_Sans, Space_Grotesk } from 'next/font/google';
 import './globals.css';
 import SiteChrome from '@/components/SiteChrome';
+import AquaMotion from '@/components/aqua/AquaMotion';
 import AnalyticsPageViews from '@/components/AnalyticsPageViews';
 import AdsClickConversions from '@/components/AdsClickConversions';
 import { GA_MEASUREMENT_ID, AW_CONVERSION_ID, CLARITY_PROJECT_ID } from '@/lib/analytics';
+import { OUTSIDE } from '@/lib/outside.mjs';
 
 const SITE_URL = 'https://swalook.in';
+
+// The same two typefaces as the Swalook app, served from our own domain.
+const body = DM_Sans({ subsets: ['latin'], axes: ['opsz'], variable: '--font-body', display: 'swap' });
+const disp = Space_Grotesk({ subsets: ['latin'], variable: '--font-disp', display: 'swap' });
 
 export const metadata = {
   metadataBase: new URL('https://swalook.in'),
   icons: {
-    icon: [
-      // { url: '/favicon.ico' },
-      { url: '/icon.png', type: 'image/png' },
-    ],
-    apple: [
-      { url: '/icon.png' },
-    ],
+    // Google wants at least 48 px; favicon.ico (48 px) is added by Next itself.
+    icon: [{ url: '/swalook-icon-192.png', type: 'image/png', sizes: '192x192' }],
+    apple: [{ url: '/swalook-icon-180.png', sizes: '180x180' }],
   },
   title: 'Salon Management Software with Salon CRM | Swalook',
   description: 'Salon management software with CRM, appointments, billing, WhatsApp automation and marketing tools to help salons get and retain more customers.',
@@ -51,10 +54,8 @@ export const metadata = {
       'en-IN': SITE_URL,
       'x-default': SITE_URL,
     },
+    types: { 'application/rss+xml': [{ title: 'Swalook Blog', url: '/feed.xml' }] },
   },
-  links: [
-    { rel: 'alternate', type: 'application/rss+xml', title: 'Swalook Blog', url: '/feed.xml' },
-  ],
   openGraph: {
     title: 'Salon Management Software with Salon CRM | Swalook',
     description: 'Salon management software with CRM, appointments, billing, WhatsApp automation and marketing tools to help salons get and retain more customers.',
@@ -65,9 +66,9 @@ export const metadata = {
     countryName: 'India',
     images: [
       {
-        url: `${SITE_URL}/swalook-logo.webp`,
-        width: 360,
-        height: 56,
+        url: `${SITE_URL}/swalook-share.jpg`,
+        width: 1200,
+        height: 630,
         alt: 'Swalook - The CRM Built to Grow Your Salon',
       },
     ],
@@ -76,7 +77,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Salon Management Software with Salon CRM | Swalook',
     description: 'Salon management software with CRM, appointments, billing, WhatsApp automation and marketing tools to help salons get and retain more customers.',
-    images: [`${SITE_URL}/swalook-logo.webp`],
+    images: [`${SITE_URL}/swalook-share.jpg`],
   },
 };
 
@@ -94,10 +95,10 @@ const organizationJsonLd = {
       email: 'info@swalook.in',
       telephone: '+91-98701-03761',
       sameAs: [
-        'https://www.facebook.com/people/SwaLook/100082780576167/',
-        'https://www.youtube.com/channel/UCQj9_wk87-iDb9h9TdxjHYg',
-        'https://www.linkedin.com/company/swalook/',
-        'https://www.instagram.com/swalook_official/',
+        OUTSIDE['/facebook'],
+        OUTSIDE['/youtube'],
+        OUTSIDE['/linkedin'],
+        OUTSIDE['/instagram'],
       ],
     },
     {
@@ -116,11 +117,6 @@ const organizationJsonLd = {
       url: SITE_URL,
       description:
         'Swalook is an all-in-one cloud-based Salon Management Software and Salon CRM designed to automate appointments, billing POS, inventory tracking, and marketing.',
-      offers: {
-        '@type': 'Offer',
-        priceCurrency: 'INR',
-        price: 'Contact for pricing',
-      },
       publisher: { '@id': `${SITE_URL}/#organization` },
     },
   ],
@@ -128,7 +124,7 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" className={`${body.variable} ${disp.variable}`} data-scroll-behavior="smooth">
       <body>
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
@@ -163,6 +159,7 @@ export default function RootLayout({ children }) {
         <AnalyticsPageViews />
         <SiteChrome>{children}</SiteChrome>
         <AdsClickConversions />
+        <AquaMotion />
       </body>
     </html>
   );

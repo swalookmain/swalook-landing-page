@@ -144,9 +144,9 @@ describe('submitForm', () => {
     );
   });
 
-  it('rethrows other network errors, even a missing one', async () => {
+  it('explains a request that never reached the server, and rethrows anything else', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('Failed to fetch')));
-    await expect(submitForm('/api/x', {})).rejects.toThrow('Failed to fetch');
+    await expect(submitForm('/api/x', {})).rejects.toThrow('We could not reach our server. Check your internet and try again.');
 
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(undefined));
     await expect(submitForm('/api/x', {})).rejects.toBeUndefined();

@@ -15,6 +15,7 @@ export const metadata = {
     siteName: 'Swalook',
     type: 'website',
     locale: 'en_IN',
+    images: ['/swalook-share.jpg'],
   },
   twitter: {
     title: PAGE_TITLE,
