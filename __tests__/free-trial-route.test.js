@@ -86,6 +86,14 @@ describe('POST /api/free-trial', () => {
     expect(sentEmail().text).toContain('Wants to start with: Billing, Inventory');
   });
 
+  it('writes "Not provided" for what the visitor skipped', async () => {
+    await send({ ...lead, city: '' });
+    expect(sentEmail().text).toContain('City: Not provided');
+    fetchMock.mockClear();
+    await send({ ...lead, step: 'setup', first: 'Billing' });
+    for (const label of ['Number of branches', 'Uses today', 'Wants to start with']) expect(sentEmail().text).toContain(`${label}: Not provided`);
+  });
+
   it('says who sent the visitor, and nothing when nobody did', async () => {
     await send({ ...lead, referredBy: 'K3M9XQ<b>', shareCode: 'ab12cd' });
     expect(sentEmail().text).toContain('Referred by code: k3m9xqb');

@@ -146,7 +146,7 @@ export default function GuestPass() {
         finish();
         return;
       }
-    } else if (s.phase === 'back') {
+    } else { // back
       s.turning += (-300 * s.turn - 24 * s.turning) * dt;
       s.turn += s.turning * dt;
       s.x += -s.x * near(0.07);
