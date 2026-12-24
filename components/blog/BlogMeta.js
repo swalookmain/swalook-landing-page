@@ -1,7 +1,7 @@
 import { FiClock, FiUser, FiCalendar } from 'react-icons/fi';
 import styles from './BlogMeta.module.css';
 
-function formatPublishedDate(value) {
+export function formatPublishedDate(value) {
   if (!value) return null;
 
   const date = new Date(value);

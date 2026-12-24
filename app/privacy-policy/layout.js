@@ -5,7 +5,7 @@ export const metadata = {
   title,
   description,
   alternates: { canonical: '/privacy-policy' },
-  openGraph: { title, description, url: '/privacy-policy' },
+  openGraph: { title, description, url: '/privacy-policy', siteName: 'Swalook', type: 'website', locale: 'en_IN', images: ['/swalook-share.jpg'] },
 };
 
 export default function Layout({ children }) {

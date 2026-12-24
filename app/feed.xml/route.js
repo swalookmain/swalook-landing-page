@@ -2,6 +2,8 @@ import { getPublicPosts } from '@/lib/site-posts';
 
 const SITE_URL = 'https://swalook.in';
 
+export const revalidate = 300;
+
 function escapeXml(value) {
   return String(value || '')
     .replace(/&/g, '&amp;')

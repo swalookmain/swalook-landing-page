@@ -1,33 +1,23 @@
-'use client';
-import Link from 'next/link';
+import OnThisPage from '@/components/OnThisPage';
+import PageHero from '@/components/PageHero';
 import styles from '@/components/PolicyPage.module.css';
 
 export default function PrivacyPolicy() {
   return (
     <>
-      {/* Branded Hero */}
-      <section className={styles.policyHero}>
-        <div className={styles.policyHeroContent}>
-          <div className={styles.policyHeroBreadcrumb}>
-            <Link href="/">Home</Link><span>/</span><span>Privacy Policy</span>
-          </div>
-          <h1 className={styles.policyHeroTitle}>
-            Privacy <span className={styles.policyHeroAccent}>Policy</span>
-          </h1>
-          <p>Last updated: June 23, 2026</p>
-        </div>
-      </section>
+      <PageHero title="Privacy Policy" description="Last updated: June 23, 2026" crumb="Privacy Policy" />
 
       <div className={styles.policyPage}>
         <div className={styles.policyContainer}>
-          <div className={styles.policyContent}>
+          <div className={styles.policyNav}><OnThisPage within="policy" /></div>
+          <div id="policy" className={styles.policyContent}>
 
             <p>
               This Privacy Policy explains how <strong>SWALOOK GLOBAL PRIVATE LIMITED</strong> (&ldquo;Swalook,&rdquo; 
               &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) collects, uses, discloses, and protects your 
               personal data when you use our website, mobile application, and salon management platform 
               (collectively, the &ldquo;Service&rdquo;). It complies with the <strong>Digital Personal Data 
-              Protection Act, 2023 (DPDP Act)</strong> and the <strong>Information Technology Act, 2000</strong> 
+              Protection Act, 2023 (DPDP Act)</strong> and the <strong>Information Technology Act, 2000</strong>{' '}
               along with the IT (Reasonable Security Practices and Procedures and Sensitive Personal Data or 
               Information) Rules, 2011.
             </p>

@@ -1,22 +1,33 @@
-'use client';
+import Link from 'next/link';
+import { Wave, cx } from './aqua/parts';
+import Sea from './aqua/Sea';
+import styles from './aqua/aqua.module.css';
 
-import AnimatedSection from './AnimatedSection';
-import styles from './PageHero.module.css';
-
-export default function PageHero({ label, title, highlight, description }) {
+/* Opening of the simpler pages: a title over the water. `crumb` adds a way back to Home. */
+export default function PageHero({ title, highlight, description, crumb, tools = ['comb', 'spray'], next = 'var(--white)', children }) {
   return (
-    <section className={styles.pageHero}>
-      <div className={styles.pageHeroBg} />
-      <div className={styles.pageHeroContent}>
-        <AnimatedSection>
-          {label && <span className={styles.pageHeroLabel}>{label}</span>}
-          <h1 className={styles.pageHeroTitle}>
-            {title}{' '}
-            {highlight && <span className={styles.pageHeroGradient}>{highlight}</span>}
-          </h1>
-          {description && <p className={styles.pageHeroDesc}>{description}</p>}
-        </AnimatedSection>
-      </div>
-    </section>
+    <>
+      <section className={cx(styles.hero, styles.plain)}>
+        <div className={styles.in}>
+          <div>
+            {crumb && (
+              <nav className={styles.crumb} aria-label="Breadcrumb">
+                <Link href="/">Home</Link>
+                <span aria-hidden="true">/</span>
+                <span>{crumb}</span>
+              </nav>
+            )}
+            <h1>
+              {title}
+              {highlight && ` ${highlight}`}
+            </h1>
+            {description && <p className={styles.lead}>{description}</p>}
+            {children}
+          </div>
+        </div>
+      </section>
+      <Sea tools={[[tools[0], 0.68, 0.26], [tools[1], 0.86, 0.1]]} />
+      <Wave front={next} back="var(--w1)" behind="var(--w2)" />
+    </>
   );
 }

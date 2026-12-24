@@ -1,4 +1,5 @@
-import Image from 'next/image';
+import SoftImage from '@/components/loading/SoftImage';
+import { FaWhatsapp } from 'react-icons/fa6';
 import styles from "./BlockRenderer.module.css";
 
 function d(t) {
@@ -87,13 +88,19 @@ function renderParagraph(data, key) {
   return <p key={key} className={styles.paragraph} dangerouslySetInnerHTML={{ __html: d(data.text) }} />;
 }
 
+// "Booking confirmation: sent at once" reads faster with its first words strong.
+function strongStart(text) {
+  const [, start, rest] = String(text).match(/^([^:—*[]{3,60}?)(: | — .+|: .+)$/) || [];
+  return start ? `<strong>${d(start)}</strong>${d(rest)}` : d(text);
+}
+
 function renderList(data, key) {
   const items = normalizeListItems(data.items);
   const style = data.style || "unordered";
   if (items.length === 0) return null;
   const listItems = items.map((item, i) => (
     <li key={i} className={styles.listItem}>
-      <div className={styles.listTitle} dangerouslySetInnerHTML={{ __html: d(item.title || item.body) }} />
+      <div className={item.title && item.body ? styles.listTitle : undefined} dangerouslySetInnerHTML={{ __html: strongStart(item.title || item.body) }} />
       {item.title && item.body ? (
         <p className={styles.listBody} dangerouslySetInnerHTML={{ __html: d(item.body) }} />
       ) : null}
@@ -127,7 +134,7 @@ function renderImage(data, key) {
   if (!src) return null;
   return (
     <figure key={key} className={styles.imageFigure}>
-      <Image src={src} alt={data.alt || ''} width={1200} height={675} className={styles.image} loading="lazy" unoptimized={true} />
+      <SoftImage src={src} alt={data.alt || ''} width={1200} height={675} className={styles.image} wrap={styles.imageBox} />
       {data.caption && <figcaption className={styles.imageCaption} dangerouslySetInnerHTML={{ __html: d(data.caption) }} />}
     </figure>
   );
@@ -179,21 +186,26 @@ function renderRichText(data, key) {
 }
 
 function renderCta(data, key) {
-  const heading = d(data.heading || "");
-  const description = d(data.description || "");
-  const buttonLabel = d(data.buttonLabel || "Get Started");
-  const buttonUrl = data.buttonUrl || "";
+  const { heading = "", description = "", buttonUrl = "" } = data;
+  const chat = /^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(buttonUrl);
+  // Most articles have the same words in the heading and on the button: say them once.
+  const repeated = data.buttonLabel && data.buttonLabel === heading;
+  const buttonLabel = repeated ? (chat ? "Chat on WhatsApp" : "Get Started") : data.buttonLabel || "Get Started";
   const variant = data.variant || "primary";
 
   if (!heading && !description) return null;
 
   return (
     <div key={key} className={`${styles.cta} ${styles[`cta--${variant}`] || ""}`}>
-      {heading && <h3 className={styles.ctaHeading}>{heading}</h3>}
-      {description && <p className={styles.ctaDescription}>{description}</p>}
+      {heading && <h3 className={styles.ctaHeading} dangerouslySetInnerHTML={{ __html: d(heading) }} />}
+      {description && <p className={styles.ctaDescription} dangerouslySetInnerHTML={{ __html: d(description) }} />}
       {buttonUrl && (
-        <a href={buttonUrl} className={`${styles.ctaButton} ${styles[`ctaButton--${variant}`] || ""}`}>
-          {buttonLabel}
+        <a
+          href={buttonUrl}
+          className={`${styles.ctaButton} ${styles[`ctaButton--${variant}`] || ""}`}
+          {...(/^https?:/.test(buttonUrl) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        >
+          {chat && <FaWhatsapp aria-hidden="true" />} {buttonLabel}
         </a>
       )}
     </div>

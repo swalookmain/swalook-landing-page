@@ -1,0 +1,8 @@
+/* The picture sinks into deep water, and its caption floats in the same water. */
+.banner { background: var(--w6); color: #fff; }
+.banner img { display: block; width: 100%; height: clamp(250px, 35vw, 640px); object-fit: cover; object-position: 54% 0; mask-image: linear-gradient(#000 46%, transparent 98%); }
+.banner > div { position: relative; margin-top: clamp(-172px, -9.5vw, -36px); padding-bottom: 24px; }
+.banner p { max-width: 62ch; font: 500 clamp(19px, 1.75vw, 25px) / 1.4 var(--disp); text-shadow: 0 1px 18px #052536; }
+.banner b { display: block; margin-bottom: 8px; font-size: clamp(32px, 3.9vw, 56px); font-weight: 700; line-height: 1.05; letter-spacing: -0.025em; color: var(--w2); }
+
+.breakdown { padding-top: 0; }

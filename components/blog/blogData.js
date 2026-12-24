@@ -4,17 +4,6 @@
 
 const IMAGE_BASE = '/images';
 
-export const blogCategories = [
-  { label: 'All Posts', slug: 'all-posts' },
-  { label: 'Salon CRM & Software Guide', slug: 'salon-crm-software-guide' },
-  { label: 'CRM Benefits for Salons', slug: 'crm-benefits-for-salons' },
-  { label: 'Salon Marketing & Engagement', slug: 'salon-marketing-engagement' },
-  { label: 'Marketing Automation Tools', slug: 'marketing-automation-tools' },
-  { label: 'Salon Operations & Efficiency', slug: 'salon-operations-efficiency' },
-  { label: 'Salon Software Comparison', slug: 'salon-software-comparison' },
-  { label: 'Salon Appointment Management', slug: 'salon-appointment-management' },
-];
-
 export const blogPosts = [
   {
     title: "7 Key Factors When Choosing Salon CRM Software",
@@ -239,8 +228,8 @@ export const blogPosts = [
     href: "/blog/salon-crm-vs-excel",
     category: "Salon CRM & Software Guide",
     excerpt: "Many salon owners start with Excel—it's familiar, free, and seems good enough. But as you grow, the cracks appear. This article breaks down the 5 fundamental problems with spreadsheets and how a CRM solves them.",
-    coverImage: `${IMAGE_BASE}/blog-crm-vs-excel.png`,
-    ogImage: `${IMAGE_BASE}/blog-crm-vs-excel.png`,
+    coverImage: `${IMAGE_BASE}/blog-crm-vs-excel.jpg`,
+    ogImage: `${IMAGE_BASE}/blog-crm-vs-excel.jpg`,
     coverImageAlt: "Salon CRM vs Excel comparison showing cost analysis and feature gaps with Indian rupee symbols and growth arrows",
     readTime: "12 min read",
     publishedAt: "2026-07-01",
@@ -251,7 +240,7 @@ export const blogPosts = [
     icon: "Key",
     contentBlocks: [
       { id: "b5-intro", type: "paragraph", data: {"text":"Thousands of Indian salon owners manage their businesses on Excel or Google Sheets. It is familiar, free, and seems good enough — until the salon gets busier. Then suddenly the spreadsheet is no longer a tool but a liability. This article breaks down the five fundamental problems with Excel-based salon management and shows you exactly why Indian salons are making the switch to CRM platforms like Swalook."} },
-      { id: "b5-image-guide", type: "image", data: {"src":"/images/blog-crm-vs-excel.png","alt":"CRM vs Excel comparison infographic with cost analysis showing spreadsheets on one side and Swalook CRM dashboard on the other","caption":"Excel carries hidden costs in lost revenue and time compared to a dedicated CRM"} },
+      { id: "b5-image-guide", type: "image", data: {"src":"/images/blog-crm-vs-excel.jpg","alt":"CRM vs Excel comparison infographic with cost analysis showing spreadsheets on one side and Swalook CRM dashboard on the other","caption":"Excel carries hidden costs in lost revenue and time compared to a dedicated CRM"} },
       { id: "b5-callout", type: "callout", data: {"variant":"info","title":"Quick math","text":"Excel costs many salons thousands of rupees per month in lost revenue from no-shows, manual billing time, and missed re-engagement opportunities. A dedicated CRM offers a much higher return on investment."} },
       { id: "b5-h2-1", type: "heading", data: {"level":2,"text":"Problem 1: Excel Does Not Track What Is Happening Right Now"} },
       { id: "b5-p-1a", type: "paragraph", data: {"text":"Excel is a historical document. You open a spreadsheet and see what happened yesterday, last week, or last month. But a salon CRM is a live system. It tells you who just checked in, which appointments are due in the next hour, which clients have not visited in 90 days, and whether any products are below their reorder threshold — all in real time, without anyone having to manually update a cell."} },
@@ -330,7 +319,7 @@ export const blogPosts = [
   {
     title: "Salon Billing Software Explained — GST, Commissions, and Clean Accounts",
     seoTitle: "Salon Billing Software Explained — GST, Commissions, Clean Accounts | Swalook",
-    seoDescription: "Everything Indian salon owners need to know about billing software — GST invoicing at 18%, HSN codes, payment tracking, staff commissions, and daily reconciliation. Avoid common billing mistakes.",
+    seoDescription: "Everything Indian salon owners need to know about billing software — GST invoicing at 5%, HSN codes, payment tracking, staff commissions, and daily reconciliation. Avoid common billing mistakes.",
     slug: "salon-billing-software-explained",
     href: "/blog/salon-billing-software-explained",
     category: "Salon Operations & Efficiency",
@@ -340,18 +329,18 @@ export const blogPosts = [
     coverImageAlt: "Salon billing software dashboard showing GST invoicing, payment modes, and commission tracking",
     readTime: "11 min read",
     publishedAt: "2026-07-01",
-    updatedAt: "2026-07-01",
+    updatedAt: "2026-12-24",
     author: "Swalook Editorial",
     eyebrow: "Operations guide",
     accent: "Amber",
     icon: "Spark",
     contentBlocks: [
       { id: "b7-intro", type: "paragraph", data: {"text":"Billing is the moment of truth in any salon. In two minutes, you need to produce an accurate bill, calculate the correct GST, record the right payment method, credit the appropriate staff members, and send a digital receipt — all while the client waits at the counter. This is where good billing software separates professional salons from chaotic ones. This guide covers everything Indian salon owners need to know about billing software."} },
-      { id: "b7-callout", type: "callout", data: {"variant":"info","title":"Quick fact","text":"Beauty services in India are taxed at 18% GST (9% CGST + 9% SGST intra-state). Products are taxed at their applicable GST rates. Getting this wrong can trigger notices from the GST department and create accounting headaches."} },
+      { id: "b7-callout", type: "callout", data: {"variant":"info","title":"Quick fact","text":"Beauty services in India are taxed at 5% GST (2.5% CGST + 2.5% SGST intra-state), without input tax credit. Products are taxed at their applicable GST rates. Getting this wrong can trigger notices from the GST department and create accounting headaches."} },
       { id: "b7-h2-1", type: "heading", data: {"level":2,"text":"What Good Salon Billing Software Does"} },
-      { id: "b7-list-1", type: "list", data: {"style":"unordered","items":["Pulls services automatically from the appointment — no manual entry, eliminating billing errors","Calculates GST automatically — services at 18%, products at their applicable rates","Handles every Indian payment mode — cash, UPI, cards, prepaid balance, package redemption, loyalty points","Tracks staff commission per bill — at month end, commissions are calculated automatically without manual work","Manages memberships and packages — automatic deduction from client balances, no tracking spreadsheets needed"]} },
+      { id: "b7-list-1", type: "list", data: {"style":"unordered","items":["Pulls services automatically from the appointment — no manual entry, eliminating billing errors","Calculates GST automatically — services at 5%, products at their applicable rates","Handles every Indian payment mode — cash, UPI, cards, prepaid balance, package redemption, loyalty points","Tracks staff commission per bill — at month end, commissions are calculated automatically without manual work","Manages memberships and packages — automatic deduction from client balances, no tracking spreadsheets needed"]} },
       { id: "b7-h2-2", type: "heading", data: {"level":2,"text":"Understanding GST in Salon Billing"} },
-      { id: "b7-p-2", type: "paragraph", data: {"text":"Services are taxed at 18% GST (9% CGST + 9% SGST for intra-state transactions). Products are taxed at their applicable rate depending on the category. GST must be calculated on the final discounted amount, not the original price. Most salon billing software handles this automatically, but if you are manually calculating invoices, these rules are easy to get wrong."} },
+      { id: "b7-p-2", type: "paragraph", data: {"text":"Services are taxed at 5% GST (2.5% CGST + 2.5% SGST for intra-state transactions), and the salon cannot claim input tax credit on purchases used for them. Products are taxed at their applicable rate depending on the category. GST must be calculated on the final discounted amount, not the original price. Most salon billing software handles this automatically, but if you are manually calculating invoices, these rules are easy to get wrong."} },
       { id: "b7-h2-3", type: "heading", data: {"level":2,"text":"Common Billing Mistakes (And How Software Prevents Them)"} },
       { id: "b7-list-2", type: "list", data: {"style":"unordered","items":["Not tracking cash payments — leads to revenue leakage and inaccurate daily reports","Applying discounts after GST instead of before — changes the tax calculation incorrectly","Using wrong service amounts from outdated price lists — software pulls current prices automatically","Not tracking package redemptions — clients may redeem more than their balance allows","Staff commission disputes — manual calculations lead to errors and resentment"]} },
       { id: "b7-p-moment", type: "paragraph", data: {"text":"Every salon owner knows the moment of truth: a client finishes their service, walks to the counter, and expects a correct, professional bill in under 60 seconds. In that brief window, multiple things must happen simultaneously. The correct services and products must be pulled from the appointment and priced accurately. GST and other applicable taxes must be calculated correctly at current rates for both services and products and applied to the final discounted amount. Any package redemptions or loyalty discounts must be factored in. The payment must be processed through the client preferred method. Staff commissions must be logged correctly. And a digital receipt should be sent to the client phone or email for their records."} },
@@ -359,7 +348,7 @@ export const blogPosts = [
       { id: "b7-image-billing", type: "image", data: {"src":"/images/blog-billing.svg","alt":"Salon billing dashboard showing GST invoice, UPI payment options, staff commission tracking, and daily reconciliation reports","caption":"Modern salon billing software handles GST compliance, multiple payment modes, and automatic commission calculations in seconds"} },
       { id: "b7-p-swalook", type: "paragraph", data: {"text":"Swalook billing module eliminates these problems by integrating directly with the appointment and service management system. When a staff member closes out an appointment, the billing screen automatically populates with the correct services, standard pricing, and applicable discounts. The GST calculation is automatic and compliant with current rates, including the correct split between CGST and SGST for intra-state transactions or IGST for inter-state transactions. Staff commissions are calculated based on configured percentages per service category, eliminating disputes and ensuring accurate payroll every time."} },
       { id: "b7-p-payment", type: "paragraph", data: {"text":"Payment flexibility is essential for the Indian market, where digital payments have grown exponentially but cash remains prevalent. Swalook supports all major payment modes cash, credit and debit cards, all major UPI apps including Google Pay, PhonePe, and Paytm, and popular payment gateways like Razorpay and PayU. For salons that offer memberships or service packages, the billing system automatically checks the client available balance and applies package redemptions or loyalty points before calculating the final amount due. Partial payments and split payments across multiple methods are supported, enabling groups to pay separately for shared bills."} },
-      { id: "b7-p-gst-extra", type: "paragraph", data: {"text":"GST compliance for salons involves specific considerations that many business owners overlook. Beauty services in India are taxed at standard GST rates, which must be correctly split between CGST and SGST for transactions within the same state, or IGST for inter-state transactions. Products sold by salons such as shampoos, conditioners, styling products, and skincare items may be taxed at different rates depending on their HSN classification. Getting these classifications right in every invoice is essential to avoid notices from the GST department and to ensure proper input tax credit claims. Swalook automated GST engine handles all of these complexities automatically, with correct HSN codes pre-configured and GST rates applied based on the service or product category."} },
+      { id: "b7-p-gst-extra", type: "paragraph", data: {"text":"GST compliance for salons involves specific considerations that many business owners overlook. Beauty services in India are taxed at 5% GST without input tax credit, and the tax must be correctly split between CGST and SGST for transactions within the same state, or IGST for inter-state transactions. Products sold by salons such as shampoos, conditioners, styling products, and skincare items may be taxed at different rates depending on their HSN classification. Getting these classifications right in every invoice is essential to avoid notices from the GST department and to claim input tax credit only where it is allowed, such as on products you resell. Swalook automated GST engine handles all of these complexities automatically, with correct HSN codes pre-configured and GST rates applied based on the service or product category."} },
       { id: "b7-p-commission-extra", type: "paragraph", data: {"text":"Staff commission management is one of the most time-consuming and dispute-prone aspects of salon billing. When commissions are calculated manually based on hand-written receipts or spreadsheet entries, errors are inevitable and trust between owners and staff erodes over time. A staff member who believes they were underpaid by even a small amount will feel undervalued, and these feelings accumulate. Swalook automated commission engine eliminates this problem entirely. Each service is assigned a commission percentage or fixed amount per staff member based on their role, seniority, and service category. When a bill is settled, the commission is calculated automatically and recorded in the staff member earnings ledger. At the end of each pay period, a detailed commission report shows every service performed, the commission earned, and the total payout due. Staff can access their own commission dashboard to verify earnings at any time."} },
       { id: "b7-p-multi-branch", type: "paragraph", data: {"text":"For multi-branch salons, centralized billing presents unique challenges that Swalook addresses natively. Each branch can operate with its own price list, GST registration, and staff roster while the central owner maintains visibility across all locations. A client who visits the Delhi branch on Monday and the Mumbai branch on Friday can be recognized as the same person with a unified profile, loyalty balance, and visit history. Swalook consolidated billing dashboard shows revenue, outstanding payments, and tax collected across all branches in real time, enabling the owner to monitor financial health at a glance and drill into branch-specific details when needed."} },
 { id: "b7-p-reconciliation", type: "paragraph", data: {"text":"End-of-day reconciliation is where many salons discover revenue leakage. When bills are generated manually, discrepancies between the day total sales and the cash in the register are common and difficult to trace. Staff might forget to bill a service, apply incorrect discounts, or make change errors that are never caught. Over a month, these small discrepancies can add up to a significant portion of revenue. Swalook automated reconciliation compares the day expected collections based on completed appointments and services rendered against actual payments recorded by payment mode, flagging any discrepancy for immediate investigation. This daily accounting hygiene alone typically recovers revenue that was previously leaking out unnoticed."} },
@@ -480,25 +469,4 @@ export function getBlogPostBySlug(slug) {
     ogImage: post.ogImage || post.coverImage,
     coverImageAlt: post.coverImageAlt,
   };
-}
-
-export function getRelatedBlogPosts(currentSlug, options = {}) {
-  const limit = Number.isFinite(options.limit) ? options.limit : 3;
-  const category = options.category || null;
-  const others = blogPosts.filter((post) => post.slug !== currentSlug);
-
-  const sameCategory = category
-    ? others.filter((post) => post.category === category)
-    : [];
-
-  const ranked = [
-    ...sameCategory,
-    ...others.filter((post) => !sameCategory.some((item) => item.slug === post.slug)),
-  ];
-
-  return ranked.slice(0, limit).map((post) => ({
-    slug: post.slug,
-    title: post.title,
-    href: post.href || `/blog/${post.slug}`,
-  }));
 }

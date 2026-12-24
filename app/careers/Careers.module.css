@@ -1,70 +1,20 @@
-.whoSection { padding: var(--section-padding); background: var(--bg-section-alt); }
-.whoContent { max-width: 900px; margin: 0 auto; padding: var(--container-padding); }
-.whoContent p { color: var(--text-secondary); font-size: 1.02rem; line-height: 1.8; }
+.who { margin-bottom: 28px; }
+.looking { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 64px; }
+.looking p { font-size: 19px; }
+.openings li { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto; gap: 10px 28px; align-items: center; padding: 24px 0; border-top: 1.5px solid var(--w2); }
+.openings li:last-child { border-bottom: 1.5px solid var(--w2); }
+.openings h3 { font-size: clamp(23px, 2.5vw, 34px); letter-spacing: -0.02em; }
+.quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: start; }
+.quotes figure { background: #fff; border-radius: 28px 28px 28px 6px; padding: 32px 32px; }
+.quotes figure + figure { border-radius: 28px 28px 6px 28px; margin-top: 40px; }
+.quotes figcaption { font-weight: 700; margin-top: 16px; }
 
-.whyWorkSection { padding: var(--section-padding); background: var(--bg-white); }
-.whyGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: var(--container-width); margin: 0 auto; padding: var(--container-padding); }
-.whyCard { background: #fff; border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 28px; transition: all 0.3s ease; position: relative; overflow: hidden; box-shadow: var(--shadow-xs); }
-.whyCard::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--gradient-primary); transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease; }
-.whyCard:hover::before { transform: scaleX(1); }
-.whyCard:hover { border-color: var(--border-hover); transform: translateY(-4px); box-shadow: var(--shadow-card-hover); }
-.whyCard h3 { font-size: 1rem; font-weight: 600; margin-bottom: 10px; color: var(--primary-dark); }
-.whyCard p { font-size: 0.86rem; color: var(--text-secondary); line-height: 1.7; }
-
-.lookingSection { padding: var(--section-padding); background: var(--bg-section-alt); }
-.lookingContent { max-width: 800px; margin: 0 auto; padding: var(--container-padding); }
-.lookingContent p { color: var(--text-secondary); margin-bottom: 18px; }
-.traitsList { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
-.traitItem { display: flex; align-items: center; gap: 10px; font-size: 0.93rem; color: var(--text-secondary); }
-.traitIcon { color: var(--primary); flex-shrink: 0; }
-.emailLink { color: var(--primary); font-weight: 600; }
-
-.openingsSection { padding: var(--section-padding); background: var(--bg-white); }
-.openingsContainer { max-width: 900px; margin: 0 auto; padding: var(--container-padding); }
-
-/* Allow table to scroll horizontally on small screens */
-.openingsTableWrapper {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  margin-bottom: 28px;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
+@media (max-width: 900px) {
+  .looking, .quotes { grid-template-columns: minmax(0, 1fr); }
+  .quotes figure + figure { margin-top: 0; }
 }
-
-.openingsTable { width: 100%; border-collapse: separate; border-spacing: 0; border: none; }
-.openingsTable thead th { text-align: left; padding: 14px 18px; font-size: 0.82rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-tertiary); background: var(--bg-soft); border-bottom: 1px solid var(--border-color); }
-.openingsTable tbody td { padding: 14px 18px; font-size: 0.9rem; color: var(--text-secondary); border-bottom: 1px solid var(--border-color); }
-.openingsTable tbody tr { transition: background 0.3s ease; }
-.openingsTable tbody tr:hover { background: var(--bg-soft); }
-.openingsTable tbody tr:last-child td { border-bottom: none; }
-.applyBtn { display: inline-block; padding: 7px 18px; font-size: 0.8rem; font-weight: 600; color: #fff; background: var(--gradient-primary); border-radius: var(--radius-sm); transition: all 0.3s ease; }
-.applyBtn:hover { transform: translateY(-2px); box-shadow: var(--shadow-primary); color: #fff; }
-.noRole { text-align: center; padding: 22px; background: var(--bg-soft); border: 1px solid var(--border-color); border-radius: var(--radius-md); }
-.noRole p { color: var(--text-secondary); font-size: 0.9rem; }
-
-.teamSection { padding: var(--section-padding); background: var(--bg-section-alt); }
-.teamGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: var(--container-width); margin: 0 auto; padding: var(--container-padding); }
-.teamCard { background: #fff; border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 32px; position: relative; box-shadow: var(--shadow-xs); transition: all 0.3s ease; }
-.teamCard:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
-.teamCard::before { content: '"'; position: absolute; top: 16px; left: 24px; font-size: 3.5rem; font-family: var(--font-display); color: var(--primary); opacity: 0.12; line-height: 1; }
-.teamCard p { font-size: 0.86rem; color: var(--text-secondary); line-height: 1.7; font-style: italic; margin-bottom: 14px; }
-.teamCard span { font-size: 0.8rem; color: var(--primary); font-weight: 600; font-style: normal; }
-
-.joinCta { padding: 80px 0; text-align: center; background: var(--bg-white); }
-.joinCta h2 { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; margin-bottom: 14px; color: var(--text-heading); }
-.joinCta p { color: var(--text-secondary); margin-bottom: 28px; max-width: 500px; margin-left: auto; margin-right: auto; }
-.joinActions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-
-@media (max-width: 1024px) { .whyGrid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 768px) { .whyGrid { grid-template-columns: 1fr; } .teamGrid { grid-template-columns: 1fr; } .openingsTable thead th, .openingsTable tbody td { padding: 10px 12px; } }
-@media (max-width: 480px) { .whyGrid { grid-template-columns: 1fr; gap: 14px; } .teamGrid { grid-template-columns: 1fr; gap: 14px; } .whyCard { padding: 20px; } .openingsTable thead th, .openingsTable tbody td { padding: 8px 10px; font-size: 0.82rem; } .joinCta { padding: 48px 0; } }
-@media (max-width: 359px) { .whoSection { padding: 36px 0; } .whoContent { padding: 0 12px; } .whoContent p { font-size: 0.88rem; } .whyGrid { padding: 0 12px; gap: 12px; } .whyCard { padding: 14px; } .whyCard h3 { font-size: 0.88rem; } .whyCard p { font-size: 0.8rem; } .lookingContent { padding: 0 12px; } .lookingContent p { font-size: 0.84rem; } .traitItem { font-size: 0.84rem; } .openingsContainer { padding: 0 12px; } .openingsTable thead th, .openingsTable tbody td { font-size: 0.78rem; padding: 8px 10px; } .teamGrid { padding: 0 12px; gap: 12px; } .teamCard { padding: 24px; } .teamCard p { font-size: 0.82rem; } .joinCta h2 { font-size: 1.3rem; } .joinCta p { font-size: 0.88rem; } }
-@media (max-width: 279px) { .whyGrid { padding: 0 8px; gap: 8px; } .whyCard { padding: 12px; } .whyCard h3 { font-size: 0.82rem; } .whyCard p { font-size: 0.74rem; } .traitsList { gap: 6px; } .traitItem { font-size: 0.78rem; gap: 6px; } .openingsTable thead th, .openingsTable tbody td { font-size: 0.72rem; padding: 6px 8px; } .teamCard { padding: 18px; } .teamCard p { font-size: 0.78rem; } .joinCta { padding: 32px 0; } .joinCta h2 { font-size: 1.1rem; } .joinActions { gap: 8px; } .joinActions .btn { font-size: 0.78rem; padding: 10px 16px; } }
-@media (min-width: 1440px) { .whyGrid { grid-template-columns: repeat(4, 1fr); } .teamGrid { grid-template-columns: repeat(3, 1fr); } }
-@media (hover: none) and (pointer: coarse) {
-  .whyCard:hover::before { transform: none; }
-  .whyCard:hover { border-color: var(--border-color); transform: none; box-shadow: var(--shadow-xs); }
-  .openingsTable tbody tr:hover { background: transparent; }
-  .applyBtn:hover { transform: none; box-shadow: none; }
-  .teamCard:hover { box-shadow: var(--shadow-xs); transform: none; }
+@media (max-width: 600px) {
+  .openings li { grid-template-columns: minmax(0, 1fr); }
+  .openings a { justify-self: start; }
+  .quotes figure { padding: 24px 24px; }
 }

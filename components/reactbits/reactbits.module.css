@@ -1,0 +1,60 @@
+/* Styles for the pieces adapted from React Bits. */
+
+/* ---- Photo with water on it ---- */
+.photo { position: relative; display: block; overflow: hidden; border-radius: 26px; cursor: default; -webkit-tap-highlight-color: transparent; }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: inherit; pointer-events: none; }
+.photo canvas { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; pointer-events: none; }
+.photo canvas[data-wet] { visibility: visible; }
+
+/* ---- Membership card with a guest pass ---- */
+/* Above the cards around it, so the pass can be pulled across them. */
+.ticket { position: relative; z-index: 120; width: min(300px, 100%); text-align: center; }
+.ticketBox { position: relative; }
+.ticketStage { position: absolute; inset: 0 auto auto 0; transform-origin: 0 0; filter: drop-shadow(0 14px 16px #06283a38); }
+.member, .pass > div { display: flex; flex-direction: column; justify-content: flex-end; width: 100%; height: 100%; padding: 20px; text-align: left; color: var(--ink); }
+.member { position: absolute; inset: 0; background: #f3cd68; }
+.member svg { font-size: 26px; margin-bottom: auto; }
+.member b { font: 700 30px/1.05 var(--disp); }
+.member span, .pass span { font-size: 15px; font-weight: 600; margin-top: 6px; }
+.pass { position: absolute; inset: 0; pointer-events: none; outline: none; will-change: transform; user-select: none; -webkit-user-select: none; }
+.pass > div { background: var(--w2); pointer-events: auto; cursor: grab; touch-action: none; padding-right: 10px; }
+.pass > div:active { cursor: grabbing; }
+.pass b { font: 700 19px/1.1 var(--disp); }
+.pass:focus-visible { filter: drop-shadow(0 0 0 var(--ink)) drop-shadow(0 0 3px var(--ink)); }
+.fibres { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: none; stroke: #f8e3ab; stroke-linecap: round; }
+.fibres path { opacity: 0; }
+.again { position: absolute; top: 50%; width: 104px; padding: 10px 6px; transform: translateY(-50%); border: 2px dashed var(--w3); border-radius: 14px; background: var(--white); color: var(--ink); font: 700 15px/1.25 var(--body); cursor: pointer; }
+.again:hover { background: var(--mist); }
+.ticket p { margin-top: 14px; font-size: 16px; font-weight: 600; }
+
+/* ---- Phones one behind another ---- */
+.depth { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.depthSide { min-width: 0; }
+.depthStage { position: relative; height: 580px; perspective: 1300px; transform-style: preserve-3d; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.depthStage:active { cursor: grabbing; }
+.depthPhone { position: absolute !important; top: 50%; left: 32%; width: 262px; will-change: transform; }
+.depthPhone img { -webkit-user-drag: none; pointer-events: none; }
+.shade { position: absolute !important; inset: -8px; border-radius: 40px; background: var(--w4); opacity: var(--shade, 0); pointer-events: none; }
+.chatScreen { overflow: hidden; aspect-ratio: 640 / 1385; border-radius: 31px; background: #efeae2; }
+.chatScreen > div { width: 100%; border-radius: 0; padding-top: 0; }
+.depthMove { display: flex; gap: 12px; justify-content: center; margin-top: 10px; }
+.depthMove button { display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #ffffff1f; color: #fff; font-size: 22px; cursor: pointer; transition: background-color 0.2s; }
+.depthMove button:hover { background: var(--w3); }
+.depthList li { padding: 20px 0 20px 22px; border-left: 4px solid #ffffff2e; transition: border-color 0.3s; }
+.depthList { position: relative; isolation: isolate; }
+.depthList .now { border-color: var(--w2); }
+.depthList[data-glides] .now { border-color: #ffffff2e; }
+.depthList [data-glide] { z-index: 1; width: 4px; border-radius: 2px; background: var(--w2); }
+.depthList h3 { font-size: 24px; }
+.depthList button { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+.depthList button:hover, .depthList .now button { color: var(--w2); }
+.depthList p { margin-top: 6px; }
+
+@media (max-width: 900px) {
+  .ticket { width: min(340px, 100%); }
+  .depth { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .depthStage { height: 500px; }
+  .depthPhone { width: 214px; left: 36%; }
+  .depthList li { padding: 14px 0 14px 18px; }
+  .depthList h3 { font-size: 21px; }
+}

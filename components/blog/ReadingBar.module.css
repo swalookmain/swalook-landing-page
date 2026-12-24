@@ -1,0 +1,17 @@
+.place { position: fixed; inset: 0 0 auto; z-index: 990; padding: 10px 20px 0; visibility: hidden; transform: translateY(-130%); pointer-events: none; transition: transform 0.35s cubic-bezier(0.3, 0.8, 0.3, 1), visibility 0s 0.35s; }
+:global(html[data-reading]) .place { visibility: visible; transform: none; transition: transform 0.4s cubic-bezier(0.2, 1, 0.3, 1) 0.08s; }
+.place::before { content: ""; position: absolute; inset: 0; z-index: -1; backdrop-filter: blur(9px); mask-image: linear-gradient(#000 45%, transparent); }
+.bar { position: relative; display: flex; align-items: center; gap: 12px; height: 62px; max-width: 1480px; margin: 0 auto; padding: 0 8px 0 24px; border-radius: 22px; background: #fff; box-shadow: 0 5px 0 #8fcfdd, 0 14px 30px #06283a24; overflow: hidden; pointer-events: auto; }
+.water { position: absolute; inset: 0; background: var(--w1); }
+.water svg { position: absolute; left: calc(100% - 1px); top: 0; width: 11px; height: 100%; fill: var(--w1); }
+.title, .left { position: relative; }
+.title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 18px/1.3 var(--disp); }
+.left { flex-shrink: 0; margin-right: 6px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.bar button { position: relative; flex-shrink: 0; min-height: 44px; width: 44px; box-shadow: none; }
+@media (max-width: 1469px) { .place { padding-inline: 16px; } }
+@media (max-width: 600px) {
+  .place { padding: 6px 10px 0; }
+  .bar { gap: 4px; height: 56px; padding: 0 6px 0 16px; border-radius: 20px; }
+  .title { font-size: 16px; }
+  .left { margin: 0 4px 0 8px; font-size: 15px; }
+}

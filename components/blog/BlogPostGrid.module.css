@@ -1,87 +1,12 @@
-/* Single column — full-width cards */
-.grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 28px;
+/* Two in a row. An odd last one lies across the row, its picture beside its text. */
+.grid > [hidden] { display: none; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 52px 32px; }
+.grid > * { animation: arrive 0.5s cubic-bezier(0.2, 0.9, 0.25, 1) calc(var(--n) * 45ms) backwards; }
+@keyframes arrive { from { opacity: 0; transform: translateY(26px); } }
+
+@media (min-width: 701px) {
+  .grid > :last-child:nth-child(odd):not([hidden]) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; }
 }
-
-/* Empty state */
-.emptyState {
-  padding: 48px 32px;
-  border-radius: 24px;
-  border: 1px solid var(--border-color);
-  background: var(--bg-white);
-  box-shadow: var(--shadow-xs);
-  text-align: center;
-}
-
-.emptyState h2 {
-  margin: 0 0 8px;
-  color: var(--text-heading);
-  font-size: 1.2rem;
-}
-
-.emptyState p {
-  margin: 0;
-  color: var(--text-secondary);
-  line-height: 1.7;
-}
-
-@media (max-width: 480px) {
-  .grid {
-    gap: 20px;
-  }
-
-  .emptyState {
-    padding: 32px 20px;
-    border-radius: 18px;
-  }
-
-  .emptyState h2 {
-    font-size: 1.05rem;
-  }
-}
-
-@media (max-width: 359px) {
-  .grid {
-    gap: 16px;
-  }
-
-  .emptyState {
-    padding: 24px 14px;
-    border-radius: 14px;
-  }
-
-  .emptyState h2 {
-    font-size: 0.92rem;
-  }
-
-  .emptyState p {
-    font-size: 0.84rem;
-  }
-}
-
-@media (max-width: 279px) {
-  .grid {
-    gap: 12px;
-  }
-
-  .emptyState {
-    padding: 16px 10px;
-    border-radius: 12px;
-  }
-
-  .emptyState h2 {
-    font-size: 0.84rem;
-  }
-
-  .emptyState p {
-    font-size: 0.78rem;
-  }
-}
-
-@media (min-width: 1400px) {
-  .grid {
-    gap: 32px;
-  }
-}
+@media (max-width: 700px) { .grid { grid-template-columns: minmax(0, 1fr); gap: 44px; } }
+@media (prefers-reduced-motion: reduce) { .grid > * { animation: none; } }
+.more { display: flex; margin: 56px auto 0; }

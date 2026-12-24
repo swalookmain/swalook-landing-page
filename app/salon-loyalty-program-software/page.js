@@ -1,5 +1,8 @@
-import { FiHeart } from 'react-icons/fi';
-import FeaturePage from '@/components/FeaturePage';
+import { Picker } from '@/components/aqua/Screens';
+import { Pic, Shot, Strip } from '@/components/aqua/parts';
+import { Chat } from '@/components/aqua/scenes';
+import { Cta, Depth, Faq, Head, Hero, Section } from '@/components/aqua/sections';
+import aqua from '@/components/aqua/aqua.module.css';
 
 const path = '/salon-loyalty-program-software';
 const title = 'Salon Loyalty Program Software | Customer Loyalty | Swalook';
@@ -9,39 +12,72 @@ export const metadata = {
   title,
   description,
   alternates: { canonical: path },
-  openGraph: { title, description, url: path, siteName: 'Swalook', type: 'website', locale: 'en_IN', images: ['/swalook-logo.webp'] },
-  twitter: { card: 'summary_large_image', title, description, images: ['/swalook-logo.webp'] },
+  openGraph: { title, description, url: path, siteName: 'Swalook', type: 'website', locale: 'en_IN', images: ['/swalook-share.jpg'] },
+  twitter: { card: 'summary_large_image', title, description, images: ['/swalook-share.jpg'] },
 };
+
+const FEATURES = [
+  { title: 'Points on Every Service', text: 'Automatically credit loyalty points on every hair, skin, spa, or retail bill at checkout.', shot: 'loyalty', alt: 'Loyalty points of every customer in Swalook' },
+  { title: 'Redeem on Future Visits', text: 'Let clients redeem their earned points in one click right at the POS billing desk.', shot: 'bill-4', alt: 'Bill summary in Swalook' },
+  { title: 'Membership Plans', text: 'Create Silver, Gold and Platinum membership plans, each with its own benefits.', shot: 'bill-3', alt: 'Membership plans offered while billing in Swalook' },
+  { title: 'Combos and Special Offers', text: 'Launch service combos, seasonal packages and coupons for your regulars.', shot: 'bill-2', alt: 'A service combo on a Swalook bill' },
+  { title: 'Birthday Rewards', text: 'Send automatic WhatsApp birthday wishes with a special offer.', shot: 'whatsapp', alt: 'WhatsApp inbox in Swalook' },
+  { title: 'WhatsApp Offers', text: 'Send offers to new, active and dormant clients from the same place.', shot: 'campaigns', alt: 'Campaigns in Swalook' },
+];
+
+const STEPS = [
+  ['Visit & Bill', '', 'Client completes a service; points are automatically calculated and credited at POS.'],
+  ['Earn Points', '', 'Points add up across visits, ready to redeem on a future bill.'],
+  ['WhatsApp Nudge', '', 'A WhatsApp birthday wish or win-back offer reminds clients to visit again.'],
+  ['Redeem & Return', '', 'Clients book their next visit to redeem points, boosting repeat revenue.'],
+];
+
+const FAQS = [
+  ['How do clients earn and redeem loyalty points?', 'Whenever a client checks out at your POS desk, Swalook automatically calculates and credits loyalty points based on their bill. On their next visit, your front-desk staff can view their available point balance and apply it as an instant discount in one click.'],
+  ['Can I set my own loyalty rules and membership plans?', 'Yes. You decide how clients earn points on their spending and set up your own membership plans and coupons.'],
+  ['How does WhatsApp help with loyalty?', 'You can schedule WhatsApp messages such as birthday and anniversary wishes, win-back offers and rebooking nudges. Swalook sends them to the right clients on the days you choose.'],
+  ['Can loyalty points be redeemed across multiple salon branches?', 'Yes! If you operate multiple salon locations under Swalook, client loyalty profiles and point balances sync in real time across all branches, allowing clients to earn at one outlet and redeem at any other.'],
+];
+
+const RELATED = [
+  ['/customer-retention', 'Customer Retention'],
+  ['/salon-crm-features', 'Salon CRM'],
+  ['/whatsapp-marketing', 'WhatsApp Marketing'],
+  ['/salon-marketing', 'Salon Marketing'],
+  ['/salon-membership-software', 'Salon Memberships'],
+];
 
 export default function LoyaltyPage() {
   return (
-    <FeaturePage
-      currentSlug="salon-loyalty-program-software"
-      icon={<FiHeart />}
-      title="Salon Loyalty Program Software"
-      heroDesc="Reward your regular customers, track their visits and give them more reasons to come back with Swalook's salon loyalty software."
-      whyTitle="Why Loyalty Programs Matter"
-      whyDesc="Your regular customers keep your salon going. Swalook's loyalty features use the visit and spending history in your CRM to reward your best customers and encourage repeat visits."
-      keyFeatures={[
-        { title: 'Points-Based Rewards', desc: 'Set up point systems where customers earn rewards for every visit or purchase.' },
-        { title: 'Visit Tracking', desc: 'Track customer visit frequency and spending patterns automatically.' },
-        { title: 'Personalized Offers', desc: 'Send offers based on customer preferences and history.' },
-        { title: 'Referral Programs', desc: 'Encourage customers to refer friends with referral rewards.' },
-        { title: 'Birthday & Anniversary Specials', desc: 'Send birthday and anniversary offers automatically.' },
-      ]}
-      withPoints={[
-        'Reward customers for coming back.',
-        'Send offers that fit each customer.',
-        'Get regular customers to refer their friends.',
-      ]}
-      screenshot={{ src: "/images/crm-loyalty.png", alt: "Swalook loyalty program with memberships, points and active customers.", caption: "Loyalty plans, points and active customers" }}
-      related={[
-        { href: '/customer-retention', label: 'Customer Retention' },
-        { href: '/salon-crm-features', label: 'Salon CRM' },
-        { href: '/whatsapp-marketing', label: 'WhatsApp Marketing' },
-        { href: '/salon-marketing-templates', label: 'Salon Marketing' },
-        { href: '/salon-membership-software', label: 'Salon Memberships' },
-      ]}
-    />
+    <>
+      <Hero
+        title="Reward Customers Who Keep Coming Back"
+        text="Turn every salon visit into lasting loyalty. Automatically award points on services and retail, offer membership plans, and send WhatsApp birthday and win-back offers that bring clients back."
+        tools={['polish', 'lipstick']}
+      >
+        <Shot name="loyalty" alt="Customer loyalty in Swalook" first />
+        <div className={aqua.over}><Pic name="offer-membership" alt="A Gold Club membership offered on a bill" eager /></div>
+      </Hero>
+
+      <Section>
+        <Head title="Reward the customers who come back" text="Track loyalty points, active memberships, coupons, and upcoming birthdays in one unified view." />
+        <Strip name="loyalty-stats" alt="New customers, memberships, coupons and birthdays this month in Swalook" />
+      </Section>
+
+      <Section tone="w1" after="white">
+        <Head title="Everything You Need to Build Salon Loyalty" text="Designed for Indian salons to automate rewards, delight regulars, and increase repeat visit frequency without manual spreadsheets." />
+        <Picker items={FEATURES} />
+      </Section>
+
+      <Section tone="deep" after="w1">
+        <Head title="From First Visit to Lifelong Regular in 4 Steps" text="A seamless loyalty loop that runs automatically in the background of your daily salon operations." />
+      </Section>
+      <Depth up items={STEPS} />
+
+      <Faq after="#25aeca" text="Everything you need to know about setting up and running your salon loyalty program on Swalook." items={FAQS} related={RELATED} />
+      <Cta title="Ready to Turn Walk-Ins Into Loyal Regulars?" text="Use Swalook to automate loyalty rewards and grow repeat visits.">
+        <Chat name="Priya" lines={[['me', 'Happy birthday, Priya! A birthday treat is waiting for you this week.'], ['', 'Thank you! Can I come on Friday?'], ['me', 'Friday 5 PM is yours.']]} />
+      </Cta>
+    </>
   );
 }

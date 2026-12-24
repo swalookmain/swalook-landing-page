@@ -1,0 +1,29 @@
+.cover { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 28px; background: var(--field); perspective: 1100px; isolation: isolate; container-type: inline-size; }
+.aqua { --field: var(--w1); --water: var(--w2); }
+.sun { --field: var(--sun); --water: var(--sun-deep); }
+.coral { --field: var(--coral); --water: var(--coral-deep); }
+.lilac { --field: var(--lilac); --water: var(--lilac-deep); }
+.deep { --field: var(--w5); --water: var(--w3); }
+
+.deep .tool.tool { color: #fff; }
+.deep .tool svg { fill: var(--w5); }
+.cover .screen, .cover .phone { position: absolute; max-width: none; height: auto; box-shadow: 0 4cqw 7cqw #06283a4d; transform-origin: 40% 100%; transition: transform 0.6s cubic-bezier(0.2, 1.1, 0.3, 1); }
+.cover .screen { left: 20%; top: 17%; width: 94%; border-radius: 2.4cqw; transform: rotateY(-19deg) rotateX(9deg) rotate(1deg); }
+.cover .phone { left: 36%; top: 13%; width: 33%; border: 1.3cqw solid var(--phone); border-radius: 5.4cqw; transform: rotateY(-20deg) rotateX(5deg) rotate(6deg); }
+.cover .tool { left: 5.5%; top: 9%; rotate: -12deg; animation: none; transition: transform 0.6s cubic-bezier(0.2, 1.6, 0.35, 1); color: var(--ink); }
+.cover .tool svg { width: 15cqw; height: 15cqw; }
+.cover > svg { position: absolute; left: 0; bottom: -1px; width: 200%; height: 19%; fill: var(--water); animation: aqua-drift 9s linear infinite paused; }
+.cover > .back { bottom: 3%; left: -30%; opacity: 0.5; animation-duration: 13s; }
+.own { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.3, 1); }
+
+/* Under the mouse the screen turns to face the reader and the water moves */
+:is(a, article):hover .screen { transform: translateY(-3%) rotateY(-9deg) rotateX(3deg); }
+:is(a, article):hover .phone { transform: translateY(-3%) rotateY(-9deg) rotate(3deg); }
+:is(a, article):hover .tool { transform: translateY(-8%) rotate(16deg) scale(1.08); }
+:is(a, article):hover .cover > svg { animation-play-state: running; }
+:is(a, article):hover .own { transform: scale(1.03); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cover > svg { animation: none; }
+  .cover .screen, .cover .phone, .cover .tool, .own { transition: none; }
+}

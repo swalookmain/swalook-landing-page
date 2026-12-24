@@ -1,3 +1,5 @@
+import { OUTSIDE } from './lib/outside.mjs';
+
 // Blog posts that used to live at the site root before posts moved under /blog/.
 // Google still has these URLs and reports them as 404s.
 const OLD_ROOT_BLOG_SLUGS = [
@@ -25,11 +27,12 @@ const nextConfig = {
       { source: '/blogs/:slug', destination: '/blog/:slug', permanent: true },
       // Was a temporary (307) redirect from app/crm/page.js.
       { source: '/crm', destination: '/salon-crm-features', permanent: true },
+      // Was in the sitemap without ever having a page.
+      { source: '/salon-marketing-templates', destination: '/salon-marketing', permanent: true },
       { source: '/ads', destination: '/salon-software', permanent: true },
       { source: '/ads/:path*', destination: '/salon-software', permanent: true },
-      // Login lives on the CRM app, not the marketing site (Navbar already links here).
-      { source: '/login', destination: 'https://v2.swalookcrm.in/', permanent: false },
-      { source: '/auth/login', destination: 'https://v2.swalookcrm.in/', permanent: false },
+      // Login and social pages live elsewhere. Temporary, so the address behind them can change.
+      ...Object.entries(OUTSIDE).map(([source, destination]) => ({ source, destination, permanent: false })),
     ];
   },
   // Switch from static export to server mode so ISR (revalidate) and

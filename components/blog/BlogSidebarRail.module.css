@@ -1,6 +1,6 @@
 .rail {
   display: grid;
-  gap: 18px;
+  gap: 20px;
   align-self: start;
   position: sticky;
   top: 112px;
@@ -18,7 +18,7 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 14px;
+  gap: 16px;
   margin-bottom: 10px;
 }
 
@@ -27,7 +27,7 @@
   align-items: center;
   gap: 8px;
   min-height: 40px;
-  padding: 0 14px;
+  padding: 0 16px;
   border-radius: var(--radius-full);
   border: 1px solid var(--border-color);
   background: rgba(255, 255, 255, 0.96);
@@ -58,7 +58,7 @@
   align-items: center;
   min-height: 32px;
   padding: 0 12px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
   border-radius: var(--radius-full);
   border: 1px solid rgba(0, 188, 212, 0.14);
   background: rgba(0, 188, 212, 0.07);
@@ -94,7 +94,7 @@
 .actionStack {
   display: grid;
   gap: 10px;
-  margin-top: 18px;
+  margin-top: 20px;
 }
 
 .quickRoute,
@@ -102,9 +102,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 16px;
   min-height: 46px;
-  padding: 0 14px;
+  padding: 0 16px;
   border-radius: 18px;
   border: 1px solid var(--border-color);
   background: rgba(255, 255, 255, 0.96);
@@ -135,15 +135,15 @@
 
 .insightList {
   display: grid;
-  gap: 14px;
-  margin-top: 18px;
+  gap: 16px;
+  margin-top: 20px;
 }
 
 .insightItem {
   display: flex;
-  gap: 14px;
+  gap: 16px;
   align-items: flex-start;
-  padding: 14px;
+  padding: 16px;
   border-radius: 20px;
   border: 1px solid var(--border-color);
   background: rgba(248, 251, 255, 0.85);
@@ -189,7 +189,7 @@
 
 @media (max-width: 480px) {
   .rail {
-    gap: 14px;
+    gap: 16px;
   }
 
   .card {

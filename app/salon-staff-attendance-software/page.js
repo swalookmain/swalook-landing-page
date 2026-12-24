@@ -1,5 +1,8 @@
-import { FiUsers } from 'react-icons/fi';
-import FeaturePage from '@/components/FeaturePage';
+import { PhoneScreens } from '@/components/aqua/Screens';
+import { Phone, Pic, Shot } from '@/components/aqua/parts';
+import { Buoys, Columns, Cta, Faq, Feat, Head, Hero, Section } from '@/components/aqua/sections';
+import aqua from '@/components/aqua/aqua.module.css';
+import { STAFF_PHONE } from '@/lib/salon-copy';
 
 const path = '/salon-staff-attendance-software';
 const title = 'Salon Staff Management Software | Swalook';
@@ -9,47 +12,82 @@ export const metadata = {
   title,
   description,
   alternates: { canonical: path },
-  openGraph: { title, description, url: path, siteName: 'Swalook', type: 'website', locale: 'en_IN', images: ['/swalook-logo.webp'] },
-  twitter: { card: 'summary_large_image', title, description, images: ['/swalook-logo.webp'] },
+  openGraph: { title, description, url: path, siteName: 'Swalook', type: 'website', locale: 'en_IN', images: ['/swalook-share.jpg'] },
+  twitter: { card: 'summary_large_image', title, description, images: ['/swalook-share.jpg'] },
 };
+
+const FEATURES = [
+  ['Check-In', 'Mark daily attendance for every team member and see who is present, absent or on leave.'],
+  ['Shifts', 'Build weekly stylist rosters, manage staggered shifts, and avoid peak-hour understaffing.'],
+  ['Leave', 'Digital leave requests, instant manager approvals, and automatic calendar blocking.'],
+  ['Commissions & Incentives', 'Auto-calculate tiered service and retail commissions per stylist on every bill.'],
+  ['Salary Calculation', 'One-click monthly payroll combining base salary, overtime, deductions, and earned incentives.'],
+  ['Staff Performance', 'Track revenue per stylist, rebooking rates, average ticket size, and client retention.'],
+];
+
+const STEPS = [
+  ['Set Shifts & Rules', 'Configure working hours, break times, and commission tiers.'],
+  ['Track Daily Check-Ins', 'Mark attendance each day and see it for the whole month.'],
+  ['Auto-Sync Commissions', 'Every billed service and retail sale updates stylist incentives in real time.'],
+  ['Run 1-Click Payroll', 'Export verified attendance, leave, and commission totals for instant salary payout.'],
+];
+
+const FAQS = [
+  ['How does staff attendance work?', 'Staff attendance is recorded each day in Swalook: present, absent, half day or leave. It then feeds into the salary calculation.'],
+  ['Can we set up tiered commissions for different services and retail products?', "Yes. You can configure flat percentages or tiered slab-based commissions per stylist, service category, or retail product. Every completed bill automatically credits the assigned stylist's incentive ledger."],
+  ["Does approved leave automatically block the stylist's appointment calendar?", "Yes. As soon as a manager approves a leave request, Swalook automatically blocks that stylist's slots on both the reception booking calendar and your online booking page to prevent double-bookings."],
+  ['How does Swalook handle staff transfers across multiple salon branches?', 'You can temporarily or permanently assign stylists to any branch from your central admin panel. Their attendance, shift rosters, and earned commissions stay consolidated under their unified profile for seamless payroll.'],
+];
+
+const RELATED = [
+  ['/salon-appointment-scheduling-software', 'Appointments'],
+  ['/salon-analytics-software', 'Analytics'],
+  ['/multi-branch-salon-software', 'Multi-Branch'],
+];
 
 export default function StaffPage() {
   return (
-    <FeaturePage
-      currentSlug="salon-staff-attendance-software"
-      icon={<FiUsers />}
-      title="Salon Staff Management Made Simple"
-      heroDesc="Manage your salon team, attendance and performance from one place."
-      keyFeatures={[
-        { title: 'Staff Profiles', desc: 'Keep each team member\'s details and role in one place.' },
-        { title: 'Attendance', desc: 'Record daily check-in and check-out for every staff member.' },
-        { title: 'Shifts', desc: 'Plan and manage staff shifts.' },
-        { title: 'Performance', desc: 'See the bookings, services and revenue each stylist brings in.' },
-        { title: 'Commissions', desc: 'Work out staff commissions from the services they do.' },
-        { title: 'Staff Reports', desc: 'See attendance and performance for your whole team.' },
-      ]}
-      flow={[
-        "Staff check in for their shift",
-        "Perform scheduled services throughout the day",
-        "Commissions and revenue are tracked automatically",
-        "Staff check out",
-        "Review daily attendance and performance reports"
-      ]}
-      flowTitle="Attendance to Performance Workflow"
-      screenshot={{ src: "/images/crm-attendance.png", alt: "Swalook staff attendance screen showing present, absent and team overview.", caption: "Manage team attendance and performance metrics" }}
-      useCases={[
-        { title: "Shift Management", desc: "Plan shifts efficiently to ensure you have the right number of stylists available during peak hours." },
-        { title: "Commissions", desc: "Automatically calculate staff commissions based on the services they complete, saving time on payroll." }
-      ]}
-      faqs={[
-        { q: "Can staff check in and out easily?", a: "Yes, staff can easily log their daily attendance which is recorded directly into the system." },
-        { q: "Are commissions calculated automatically?", a: "Yes, the system tracks services provided by each staff member and computes commissions based on your set rules." }
-      ]}
-      related={[
-        { href: '/salon-appointment-scheduling-software', label: 'Appointments' },
-        { href: '/salon-analytics-software', label: 'Analytics' },
-        { href: '/multi-branch-salon-software', label: 'Multi-Branch' },
-      ]}
-    />
+    <>
+      <Hero
+        title="Know Your Team's Attendance, Shifts and Performance"
+        text="Track stylist check-ins, build conflict-free shift rosters, automate tiered commissions, and run monthly payroll from one unified salon dashboard."
+        tools={['comb', 'razor']}
+      >
+        <div className={aqua.float}>
+          <Phone name="staff-sales" alt="A stylist sees the month's sales on a phone" className={aqua.p2} eager />
+          <Phone name="staff-today" alt="A stylist's day: check-in, hours, sales and appointments" className={aqua.p1} eager />
+        </div>
+      </Hero>
+
+      <Section>
+        <Head title="Everything You Need to Manage Your Salon Team" />
+        <Columns items={FEATURES} />
+        <div className={aqua.gapBig}><Shot name="attendance" alt="Staff attendance in Swalook" className={aqua.framed} rise /></div>
+      </Section>
+
+      <Section tone="deep" after="white">
+        <Head title="Attendance in. Salaries out." />
+        <div className={aqua.pairPhone}>
+          <Pic name="payroll" alt="Payroll in Swalook" className={aqua.big} data-rise="" />
+          <PhoneScreens screens={STAFF_PHONE} />
+        </div>
+      </Section>
+
+      <Section after="deep">
+        <Feat flip title="Plan holidays and working days">
+          <Shot name="salon-calendar" alt="Working days, weekly off and holidays in Swalook" />
+        </Feat>
+      </Section>
+
+      <Section tone="w2" after="white">
+        <Head title="From Daily Check-In to Monthly Payroll in 4 Steps" />
+        <Buoys steps={STEPS} />
+      </Section>
+
+      <Faq after="w2" items={FAQS} related={RELATED} />
+      <Cta title="Ready to Simplify Your Salon's Staff & Payroll?" text="Save hours every week with automated attendance, shift planning, and 1-click commission payouts.">
+        <Phone name="staff-pay" alt="A stylist sees the month's pay on a phone" />
+      </Cta>
+    </>
   );
 }

@@ -1,0 +1,38 @@
+.table { width: 100%; border-collapse: collapse; text-align: left; }
+.table th { padding: 0 20px 16px 0; font: 700 20px/1.3 var(--disp); }
+.table th button { white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; margin: -8px 0; font: inherit; color: inherit; cursor: pointer; }
+.table th svg { font-size: 18px; opacity: 0.35; }
+.table th .sorted svg { opacity: 1; }
+.table th button:hover svg { opacity: 0.8; }
+.table td { padding: 20px 20px 20px 0; border-top: 1.5px solid currentColor; vertical-align: top; }
+.table td:first-child, .narrow + td { font-weight: 700; }
+.table .narrow { width: 52px; padding-right: 0; }
+
+.tick { display: flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 600; cursor: pointer; }
+.narrow .tick { margin-top: -12px; }
+.tick input { appearance: none; display: grid; place-items: center; flex-shrink: 0; width: 26px; height: 26px; border: 2px solid var(--line-deep); border-radius: 9px; background: #fff; cursor: pointer; }
+.tick input:hover { border-color: var(--ink); }
+.tick input:checked, .tick input:indeterminate { border-color: var(--ink); background: var(--ink); }
+.tick input:checked::after { content: ""; width: 7px; height: 12px; margin-top: -3px; border: solid #fff; border-width: 0 2.6px 2.6px 0; transform: rotate(42deg); }
+.tick input:indeterminate::after { content: ""; width: 12px; height: 2.6px; background: #fff; }
+.tick input:focus-visible, .bulk button:focus-visible { outline: 3px solid var(--w3); outline-offset: 2px; }
+.table tr[data-ticked] td { background: var(--bg); }
+
+.bulk { position: sticky; top: 92px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-height: 62px; margin-bottom: 20px; padding: 8px 8px 8px 16px; border-radius: 18px; background: var(--w1); box-shadow: 0 -18px 0 #fff; }
+.bulk .tick { margin-right: auto; }
+.bulk button { min-height: 44px; padding: 0 16px; border-radius: 13px; background: var(--ink); color: #fff; font: 700 16px/1 var(--body); cursor: pointer; }
+.bulk button:hover { background: #0a4460; }
+
+/* A phone has no room for columns: every row becomes a block with its own labels */
+@media (max-width: 700px) {
+  .bulk { top: 84px; }
+  .table, .table tbody { display: block; }
+  .table thead { display: none; }
+  .table tr { position: relative; display: grid; gap: 4px; padding: 20px 0; border-top: 1.5px solid currentColor; }
+  .table td { padding: 0; border: 0; }
+  .table td:not(:first-child, .narrow + td)::before { content: attr(data-label) ": "; font-weight: 600; }
+  .table td:first-child, .narrow + td { font-size: 19px; }
+  .table .narrow { position: absolute; top: 18px; left: 0; width: 44px; }
+  .table tr:has(.narrow) td:not(.narrow) { padding-left: 48px; }
+  .table tr[data-ticked] { background: var(--bg); }
+}

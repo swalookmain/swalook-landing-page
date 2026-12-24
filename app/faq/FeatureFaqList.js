@@ -24,7 +24,7 @@ export default function FeatureFaqList({ items }) {
   return (
     <div className={styles.faqList}>
       {items.map((faq) => (
-        <article key={faq.id} className={styles.faqEntry}>
+        <article key={faq.id} id={faq.id} className={styles.faqEntry}>
           <h3>{faq.q}</h3>
           <FaqAnswer text={faq.a} />
         </article>

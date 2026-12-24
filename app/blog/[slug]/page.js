@@ -2,7 +2,11 @@ import { notFound } from 'next/navigation';
 import BlogPostLayout from '@/components/BlogPostLayout';
 import BlogJsonLd from '@/components/blog/BlogJsonLd';
 import BlockRenderer from '@/components/blog/BlockRenderer';
-import { fetchPublishedPosts, fetchPostBySlug } from '@/lib/blog-public';
+import { hasDrawnCover } from '@/components/blog/BlogCover';
+import { fetchPostBySlug } from '@/lib/blog-public';
+import { mainTopic, readTimeOf } from '@/lib/blog-topics';
+import { resultDescription, resultTitle, sharePicture } from '@/lib/search-result';
+import { getAllPosts, relatedPosts, withoutMissingPosts } from '@/lib/site-posts';
 
 const SITE_URL = 'https://swalook.in';
 
@@ -57,23 +61,10 @@ async function getPost(slug) {
   const { getBlogPostBySlug } = await import('@/components/blog/blogData');
   let post = getBlogPostBySlug(slug);
 
-  // Also try API to get published data (non-blocking, best-effort)
-  if (!post) {
-    try {
-      const result = await fetchPostBySlug(slug);
-      if (result.post && result.apiReached) {
-        post = result.post;
-      }
-    } catch {
-      // API unavailable — continue with static result (null)
-    }
-  }
+  // Everything else comes from the Super CRM.
+  if (!post) post = await fetchPostBySlug(slug);
 
-  if (post) {
-    post.contentBlocks = normalizeContentBlocks(post.contentBlocks);
-  }
-
-  return post;
+  return post && { ...post, contentBlocks: normalizeContentBlocks(post.contentBlocks) };
 }
 
 export const revalidate = 300; // ISR: revalidate every 5 minutes
@@ -95,10 +86,12 @@ export async function generateMetadata({ params }) {
   const post = await getPost(slug);
   if (!post) return {};
 
-  const title = post.seoTitle || post.seo_title || post.title;
-  const description = post.seoDescription || post.seo_description || post.excerpt || '';
-  const canonical = post.canonicalUrl || post.canonical_url || `${SITE_URL}/blog/${post.slug}`;
-  const ogImage = post.ogImage || post.og_image || '/swalook-logo.webp';
+  const title = resultTitle(post.seoTitle || post.seo_title || post.title);
+  const description = resultDescription(post.seoDescription || post.seo_description || post.excerpt || '');
+  // The CMS field is free text: anything but a full address would send Google to a page that does not exist.
+  const given = post.canonicalUrl || post.canonical_url || '';
+  const canonical = /^https?:\/\//.test(given) ? given : `${SITE_URL}/blog/${post.slug}`;
+  const ogImage = sharePicture(post.ogImage, post.og_image, post.coverImage);
   const ogType = contentTypeToOgType(post.contentType);
 
   return {
@@ -141,15 +134,23 @@ export default async function BlogArticlePage({ params }) {
   const excerpt = post.excerpt || '';
   const publishedAt = post.publishedAt || post.published_at || post.createdAt || '';
   const author = post.author?.name || post.author || 'Swalook Editorial';
-  const readTime = post.readTime || (post.readingTimeMinutes ? `${post.readingTimeMinutes} min read` : '6 min read');
-  const category = post.category || (post.categories && post.categories[0]?.name) || '';
+  const readTime = readTimeOf(post);
+  const category = mainTopic(post);
+  const { posts, complete } = await getAllPosts();
+  const related = relatedPosts(post, posts).map((other) => ({
+    slug: other.slug,
+    title: other.title,
+    category: mainTopic(other),
+    readTime: readTimeOf(other),
+    coverImage: other.coverImage || other.ogImage || null,
+  }));
   const contentBlocks = (() => {
     const blocks = post.contentBlocks || [];
     const cover = post.coverImage || post.ogImage || post.og_image || null;
     if (!cover || blocks.length === 0) return blocks;
     const first = blocks[0];
     const firstSrc = first?.data?.src || first?.src || '';
-    if (first?.type === 'image' && firstSrc && firstSrc === cover) {
+    if (first?.type === 'image' && firstSrc && firstSrc === cover && !hasDrawnCover(slug)) {
       return blocks.slice(1);
     }
     return blocks;
@@ -178,7 +179,7 @@ export default async function BlogArticlePage({ params }) {
         publishedAt={publishedAt}
         updatedAt={post.updatedAt || post.updated_at}
         category={category}
-        coverImage={post.ogImage || post.og_image || post.coverImage}
+        coverImage={sharePicture(post.ogImage, post.og_image, post.coverImage)}
       />
       <BlogPostLayout
         title={title}
@@ -190,8 +191,9 @@ export default async function BlogArticlePage({ params }) {
         excerpt={excerpt}
         coverImage={post.coverImage || post.ogImage || post.og_image || null}
         coverImageAlt={post.coverImageAlt || title}
+        related={related}
       >
-        <BlockRenderer blocks={contentBlocks} />
+        <BlockRenderer blocks={complete ? withoutMissingPosts(contentBlocks, posts) : contentBlocks} />
       </BlogPostLayout>
     </>
   );

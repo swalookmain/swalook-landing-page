@@ -1,75 +1,26 @@
-'use client';
-
-import { useState } from 'react';
 import Link from 'next/link';
-import BlogIcon from './BlogIcon';
-import BlogMeta from './BlogMeta';
+import { ArticleOnTheWay } from '@/components/blog/ArticleSkeleton';
+import BlogCover from './BlogCover';
+import { formatPublishedDate } from './BlogMeta';
+import SaveButton from './SaveButton';
 import styles from './BlogPostCard.module.css';
 
-export default function BlogPostCard({ post, featured: isFeatured }) {
-  const [imgError, setImgError] = useState(false);
-  const hasCover = !!(post.coverImage || post.ogImage);
-  const showFallback = !hasCover || imgError;
-
+/* One article in a list. The whole card is its link; the bookmark works on its own.
+   `small` is for the articles suggested under another one. */
+export default function BlogPostCard({ post, small = false, ...rest }) {
   return (
-    <Link
-      href={`/blog/${post.slug}`}
-      className={`${styles.card} ${isFeatured ? styles.cardFeatured : ''}`}
-    >
-      {/* Featured badge */}
-      {isFeatured && (
-        <span className={styles.featuredBadge}>Featured</span>
-      )}
-      {/* Image / Visual Section */}
-      {showFallback ? (
-        <div className={styles.visual}>
-          <BlogIcon icon={post.icon} accent={post.accent} />
-          <div className={styles.visualText}>
-            <span className={styles.eyebrow}>{post.eyebrow}</span>
-            <span className={styles.category}>{post.category}</span>
-          </div>
-        </div>
-      ) : (
-        <div className={styles.imageWrap}>
-          <img
-            src={post.coverImage || post.ogImage}
-            alt={post.imageAlt || `${post.title} cover`}
-            className={styles.coverImage}
-            onError={() => setImgError(true)}
-            loading="lazy"
-          />
-          <div className={styles.imageOverlay}>
-            <span className={styles.eyebrow}>{post.eyebrow}</span>
-          </div>
-        </div>
-      )}
-
+    <article className={`${styles.card} ${small ? styles.small : ''}`} {...rest}>
+      <BlogCover post={post} />
       <div className={styles.content}>
-        <BlogMeta
-          compact
-          category={null}
-          readTime={post.readTime}
-          author={post.author}
-          publishedAt={post.publishedAt}
-        />
-        <h3 className={styles.title}>{post.title}</h3>
-        <p className={styles.excerpt}>{post.excerpt}</p>
-
-        {/* Category chips */}
-        <div className={styles.chips}>
-          {post.categories && Array.isArray(post.categories)
-            ? post.categories.slice(0, 2).map((cat) => (
-                <span key={cat.slug || cat.name} className={styles.chip}>
-                  {cat.name}
-                </span>
-              ))
-            : post.category ? (
-                <span className={styles.chip}>{post.category}</span>
-              ) : null}
-        </div>
-
-        <span className={styles.readMore}>Read article</span>
+        <p className={styles.meta}>
+          <b>{post.category}</b>
+          <span>{post.readTime}</span>
+          {!small && post.publishedAt && <time dateTime={post.publishedAt}>{formatPublishedDate(post.publishedAt)}</time>}
+        </p>
+        <h3><Link href={`/blog/${post.slug}`}>{post.title}<ArticleOnTheWay /></Link></h3>
+        {!small && <p className={styles.excerpt}>{post.excerpt}</p>}
+        <div className={styles.save}><SaveButton slug={post.slug} title={post.title} /></div>
       </div>
-    </Link>
+    </article>
   );
 }
